@@ -17,6 +17,7 @@
 - Development-only design review route at `/dev/design-review/`.
 - Production guard that rejects draft/review markers in built output.
 - Minimal launch mode is enabled through `siteFeatures.minimalLaunch`.
+- `docs/PORTFOLIO_ROADMAP.md` is the canonical next-steps document for future content and feature work.
 
 ## Minimal Launch Mode
 
@@ -35,6 +36,8 @@ The visible public launch surface is intentionally small:
 - Deployment branch: `master`.
 - Production URL: `https://hdidwania.github.io/`.
 
+The minimal homepage is prepared for live deployment from repository and workflow evidence. Do not treat this document as proof that the production deployment has completed; verify GitHub Actions and the live URL after pushing.
+
 Exact public homepage content:
 
 - Name: Himansu Didwania.
@@ -47,6 +50,7 @@ Hidden from normal public discovery for this launch:
 - Work, Projects, Writing, Studio, Life, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Archive, Search, About, and RSS.
 
 The long-term architecture remains in source for later phases.
+Writing is intended to integrate with Substack in the future, with the portfolio owning stable metadata, excerpts, curated indexes, and selected native notes.
 
 ## Canonical Routes Added
 
@@ -91,10 +95,10 @@ Minimal launch mode disables public exposure of most feature-flagged routes and 
 
 ## Recommended Next Editing Order
 
-1. Commit and deploy the minimal launch from `master`.
-2. Confirm GitHub Pages uses the Actions workflow and load `https://hdidwania.github.io/`.
-3. Check light, dark, system, desktop, and mobile modes on production.
-4. Decide the first post-launch section to expose, likely Writing, Work, or About.
+1. Read `docs/PORTFOLIO_ROADMAP.md`.
+2. Build the About page next, unless the roadmap backlog has been deliberately reprioritized.
+3. Confirm GitHub Pages uses the Actions workflow and load `https://hdidwania.github.io/` after deployment.
+4. Check light, dark, system, desktop, and mobile modes on production.
 5. Fill or hide each direct route before linking it publicly.
 
 ## Luthier Proposals
