@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteFeatures } from "@/config/features";
+---
+
+<BaseLayout title="Not Found"
+  ><section class="prose-container prose">
+    <p class="eyebrow">404</p><h1>That shelf is empty.</h1><p>
+      The page may have moved, stayed private, or not been written yet.
+    </p><p>
+      <a href="/">Return home</a>{
+        !siteFeatures.minimalLaunch && (
+          <>
+            {" "}
+            or try <a href="/search/">search</a>
+          </>
+        )
+      }.
+    </p>
+  </section></BaseLayout
+>

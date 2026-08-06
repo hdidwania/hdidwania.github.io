@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Himansu Didwania</title>
+  <desc id="desc">A restrained Luthier-style social image.</desc>
+  <rect width="1200" height="630" fill="#f2eadc"/>
+  <path d="M80 90h1040v450H80z" fill="#fffaf0" stroke="#d5c7b2" stroke-width="2"/>
+  <path d="M128 156h944M128 474h944" stroke="#a9967d" stroke-width="2"/>
+  <text x="128" y="270" fill="#211d18" font-family="Georgia, serif" font-size="74">Himansu Didwania</text>
+  <text x="132" y="340" fill="#5e564d" font-family="Arial, sans-serif" font-size="30">Speech · Systems · AI</text>
+  <circle cx="1040" cy="156" r="10" fill="#9a5f33"/>
+</svg>

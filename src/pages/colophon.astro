@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import { siteConfig } from "@/config/site";
+---
+
+<BaseLayout title="Colophon"
+  ><PageIntro
+    eyebrow="Colophon"
+    title="Built as a personal instrument."
+    description="A static Astro site, hosted on GitHub Pages, designed with Luthier."
+  /><section class="prose-container prose">
+    <p>
+      This site is built with Astro, TypeScript, content collections, Markdown,
+      and vanilla CSS. It consumes Luthier through public token and theme
+      packages.
+    </p><p>
+      It is hosted on GitHub Pages, uses no analytics initially, and has no
+      database, CMS, authentication, or server runtime.
+    </p><p>
+      Typography follows Luthier's system-font recommendation: Inter-like UI
+      sans, Newsreader-like editorial serif, and JetBrains Mono-like monospace
+      fallbacks. No unlicensed font files are committed.
+    </p><p>
+      Source repository: <a href={siteConfig.repositoryUrl}
+        >{siteConfig.repositoryUrl}</a
+      >.
+    </p>
+  </section></BaseLayout
+>

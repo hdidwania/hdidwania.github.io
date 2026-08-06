@@ -1,0 +1,119 @@
+---
+import { siteConfig } from "@/config/site";
+import { featureEnabled, siteFeatures } from "@/config/features";
+import ThemeControl from "@/components/ThemeControl.astro";
+
+const { section = "" } = Astro.props;
+const nav = siteFeatures.minimalLaunch
+  ? []
+  : siteConfig.nav.filter((item) => featureEnabled(item.feature));
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href="/" aria-label="Himansu Didwania home">
+      <span>Himansu Didwania</span>
+      {siteFeatures.minimalLaunch && <small>Speech · Systems · AI</small>}
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={section === item.section ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <ThemeControl enabled={siteFeatures.themeSwitcher} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: color-mix(in srgb, var(--lt-color-bg), transparent 8%);
+    border-block-end: var(--site-hairline);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    backdrop-filter: blur(14px);
+  }
+
+  .site-header__inner {
+    align-items: center;
+    display: flex;
+    gap: var(--lt-space-4);
+    inline-size: min(var(--site-wide), calc(100% - 2rem));
+    justify-content: space-between;
+    margin-inline: auto;
+    min-block-size: 54px;
+    min-inline-size: 0;
+  }
+
+  .wordmark {
+    display: grid;
+    gap: 0.1rem;
+    text-decoration: none;
+  }
+
+  .wordmark span {
+    font-family: var(--lt-font-serif);
+    font-size: var(--lt-text-lg);
+  }
+
+  .wordmark small {
+    color: var(--lt-color-text-subtle);
+    font-family: var(--lt-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .primary-nav {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-3);
+    justify-content: end;
+    min-inline-size: 0;
+  }
+
+  :global(.theme-control) {
+    flex: 0 0 auto;
+  }
+
+  .primary-nav a {
+    border-block-end: 1px solid transparent;
+    color: var(--lt-color-text-muted);
+    min-block-size: auto;
+    padding: 0.2rem 0;
+    text-decoration: none;
+  }
+
+  .primary-nav a[aria-current="page"],
+  .primary-nav a:hover {
+    border-color: var(--lt-color-accent);
+    color: var(--lt-color-text);
+    background: transparent;
+  }
+
+  @media (max-width: 720px) {
+    .site-header {
+      position: static;
+    }
+
+    .site-header__inner {
+      align-items: start;
+      flex-direction: column;
+      gap: var(--lt-space-3);
+      padding-block: var(--lt-space-4);
+    }
+
+    .primary-nav {
+      font-size: var(--lt-text-sm);
+      justify-content: start;
+    }
+  }
+</style>

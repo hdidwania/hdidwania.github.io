@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleInListings } from "@/lib/content";
+const talks = (await getCollection("libraryTalks")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+---
+
+<BaseLayout title="Library Talks" section="library"
+  ><PageIntro
+    eyebrow="Library"
+    title="Talks"
+    description="Technical talks and lectures saved as source material."
+  /><section class="container">
+    {
+      talks.length ? (
+        talks.map((entry) => (
+          <IndexRow
+            href="/library/talks/"
+            title={entry.data.title}
+            description={entry.data.description}
+            tags={entry.data.tags}
+            meta={entry.data.speaker || entry.data.event}
+          />
+        ))
+      ) : (
+        <EmptyState title="No public library talks yet" />
+      )
+    }
+  </section></BaseLayout
+>

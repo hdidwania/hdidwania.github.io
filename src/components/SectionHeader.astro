@@ -1,0 +1,49 @@
+---
+const {
+  eyebrow,
+  title,
+  description,
+  href,
+  linkLabel = "View all",
+} = Astro.props;
+---
+
+<div class="section-header">
+  <div>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{title}</h2>
+    {description && <p>{description}</p>}
+  </div>
+  {href && <a href={href}>{linkLabel}</a>}
+</div>
+
+<style>
+  .section-header {
+    align-items: end;
+    display: flex;
+    gap: var(--lt-space-5);
+    justify-content: space-between;
+    margin-block-end: var(--lt-space-4);
+  }
+
+  h2 {
+    font-family: var(--lt-font-serif);
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+    font-weight: 500;
+    line-height: 1;
+    margin: 0;
+  }
+
+  p:not(.eyebrow) {
+    color: var(--lt-color-text-muted);
+    margin-block-end: 0;
+    max-inline-size: 62ch;
+  }
+
+  @media (max-width: 720px) {
+    .section-header {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+</style>

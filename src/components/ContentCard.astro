@@ -1,0 +1,79 @@
+---
+import StatusBadge from "@/components/StatusBadge.astro";
+import TagList from "@/components/TagList.astro";
+import { formatDate } from "@/lib/content";
+
+const {
+  href,
+  title,
+  description,
+  meta,
+  date,
+  tags = [],
+  status,
+  featured = false,
+} = Astro.props;
+---
+
+<article class:list={["content-card", featured && "content-card--featured"]}>
+  <div>
+    <p class="card-meta">{meta || formatDate(date)}</p>
+    <h3><a href={href}>{title}</a></h3>
+    <p>{description}</p>
+  </div>
+  <div class="card-foot">
+    <span
+      >{status && <StatusBadge label={status} tone={status} />}
+      {tags.length > 0 && <TagList tags={tags} />}</span
+    >
+  </div>
+</article>
+
+<style>
+  .content-card {
+    border-block-start: var(--site-hairline);
+    display: grid;
+    gap: var(--lt-space-3);
+    min-block-size: 100%;
+    padding-block-start: var(--lt-space-4);
+  }
+
+  .content-card--featured {
+    background: transparent;
+    border: 0;
+    border-block-start: 2px solid var(--lt-color-accent);
+    border-radius: 0;
+    padding: var(--lt-space-4) 0 0;
+  }
+
+  .card-meta {
+    color: var(--lt-color-text-subtle);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    margin: 0 0 var(--lt-space-2);
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: var(--lt-text-xl);
+    line-height: var(--lt-line-tight);
+    margin: 0;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  p {
+    color: var(--lt-color-text-muted);
+    margin-block-end: 0;
+  }
+
+  .card-foot {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--lt-color-text-subtle);
+    gap: var(--lt-space-2);
+  }
+</style>

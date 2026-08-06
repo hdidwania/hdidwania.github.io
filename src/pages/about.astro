@@ -1,0 +1,26 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import Timeline from "@/components/Timeline.astro";
+import { careerTimeline } from "@/data/career";
+---
+
+<BaseLayout title="About" section="about"
+  ><PageIntro
+    eyebrow="About"
+    title="A technical life with other rooms."
+    description="I am Himansu Didwania, a Founding Engineer at Sarvam AI working on speech generation, multilingual AI, TTS research, research-to-production systems, and technical leadership."
+  /><section class="prose-container prose">
+    <p>
+      Hello, I'm Himansu Didwania: a speech and AI researcher/engineer, builder
+      of personal tools and agents, metal and rock listener, concert-goer,
+      beginner/intermediate guitarist, fantasy and Cosmere reader, photographer,
+      Chelsea supporter, and creator of Luthier.
+    </p><p>
+      This site is meant to keep serious technical work as the spine while
+      leaving enough space for the rest of the person.
+    </p>
+  </section><section class="container section">
+    <Timeline items={careerTimeline} />
+  </section></BaseLayout
+>

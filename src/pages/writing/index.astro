@@ -1,0 +1,91 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import { visibleInListings, sortByDate, formatDate } from "@/lib/content";
+
+const writing = sortByDate(
+  (await getCollection("writing")).filter((entry) =>
+    visibleInListings(entry.data),
+  ),
+);
+const formats = [
+  ["Essays", "/writing/essays/"],
+  ["Technical notes", "/writing/technical-notes/"],
+  ["Musings", "/writing/musings/"],
+  ["Field notes", "/writing/field-notes/"],
+  ["Lab notes", "/writing/lab-notes/"],
+  ["Reading notes", "/writing/reading-notes/"],
+];
+const tags = [...new Set(writing.flatMap((entry) => entry.data.tags))].sort();
+const years = [
+  ...new Set(
+    writing
+      .map((entry) => entry.data.publishedAt?.getFullYear())
+      .filter(Boolean),
+  ),
+];
+---
+
+<BaseLayout title="Writing" section="writing">
+  <PageIntro
+    eyebrow="Writing"
+    title="Notes, essays, and small observations."
+    description="Longer essays, technical notes, small realizations, and records from things I am building."
+  />
+  <section class="container writing-years">
+    {
+      years.map((year) => (
+        <section>
+          <h2>{year}</h2>
+          {writing
+            .filter((entry) => entry.data.publishedAt?.getFullYear() === year)
+            .map((entry) => (
+              <IndexRow
+                href={`/writing/${entry.slug}/`}
+                title={entry.data.title}
+                description={entry.data.description}
+                meta={`${formatDate(entry.data.publishedAt)} · ${entry.data.type}`}
+                tags={entry.data.tags}
+              />
+            ))}
+        </section>
+      ))
+    }
+  </section>
+  <section class="container browse-section">
+    <p class="eyebrow">Browse</p>
+    <div class="link-grid">
+      {formats.map(([label, href]) => <a href={href}>{label}</a>)}{
+        tags
+          .slice(0, 8)
+          .map((tag) => <a href={`/writing/tags/${tag}/`}>#{tag}</a>)
+      }
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .writing-years {
+    display: grid;
+    gap: var(--lt-space-8);
+  }
+  .writing-years h2 {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-md);
+    color: var(--lt-color-accent);
+    margin-block: 0 var(--lt-space-2);
+  }
+  .browse-section {
+    padding-block-start: var(--lt-space-8);
+  }
+  .link-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-4);
+  }
+  .link-grid a {
+    color: var(--lt-color-text-muted);
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,62 @@
+.prose {
+  font-family: var(--lt-font-serif);
+  font-size: var(--lt-text-lg);
+  line-height: 1.68;
+}
+
+.prose :where(h1, h2, h3) {
+  color: var(--lt-color-text);
+  font-family: var(--lt-font-sans);
+  line-height: var(--lt-line-tight);
+  margin-block: 1.7em 0.5em;
+}
+
+.prose h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.prose h2 {
+  font-size: var(--lt-text-2xl);
+}
+
+.prose h3 {
+  font-size: var(--lt-text-xl);
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre {
+  margin-block: 0 1.2em;
+}
+
+.prose blockquote {
+  border-inline-start: 3px solid var(--lt-color-accent);
+  color: var(--lt-color-text-muted);
+  font-style: italic;
+  padding-inline-start: var(--lt-space-5);
+}
+
+.prose code {
+  background: var(--site-code-surface);
+  border: 1px solid var(--lt-color-border);
+  border-radius: var(--lt-radius-1);
+  font-family: var(--lt-font-mono);
+  font-size: 0.9em;
+  padding: 0.08em 0.3em;
+}
+
+.prose pre {
+  background: var(--site-code-surface);
+  border: 1px solid var(--lt-color-border);
+  border-radius: var(--lt-radius-3);
+  overflow: auto;
+  padding: var(--lt-space-5);
+}
+
+.prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}

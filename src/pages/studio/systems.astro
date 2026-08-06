@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import ContentCard from "@/components/ContentCard.astro";
+---
+
+<BaseLayout title="Personal Systems" section="studio"
+  ><PageIntro
+    eyebrow="Studio"
+    title="Personal systems"
+    description="Coppermind, Sazed, AI workflows, planning, reflection, and tools."
+  /><section class="container grid two">
+    <ContentCard
+      href="/projects/coppermind/"
+      title="Coppermind"
+      description="Personal operating system."
+    /><ContentCard
+      href="/projects/sazed/"
+      title="Sazed"
+      description="AI Chief of Staff concept."
+    /><ContentCard
+      href="/projects/personal-agents-automations/"
+      title="Agents and automations"
+      description="Small workflows and experiments."
+    />
+  </section></BaseLayout
+>

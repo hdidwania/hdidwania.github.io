@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import { principles } from "@/data/personal";
+---
+
+<BaseLayout title="Principles" section="about"
+  ><PageIntro
+    eyebrow="About"
+    title="Principles"
+    description="Draft cards for themes that guide work and life."
+  /><section class="container grid three">
+    {
+      principles.map((item) => (
+        <article class="surface" style="padding:var(--lt-space-5)">
+          <>
+            <h2>{item.title}</h2>
+            <p class="quiet">{item.description}</p>
+          </>
+        </article>
+      ))
+    }
+  </section></BaseLayout
+>

@@ -1,0 +1,67 @@
+---
+type GalleryItem = { caption: string; alt: string };
+const { items = [] } = Astro.props as { items?: GalleryItem[] };
+const fallbackItems: GalleryItem[] = [
+  {
+    caption: "Image slot reserved for a selected photograph or screenshot.",
+    alt: "Placeholder image slot",
+  },
+  {
+    caption: "Image slot reserved for a selected photograph or screenshot.",
+    alt: "Placeholder image slot",
+  },
+  {
+    caption: "Image slot reserved for a selected photograph or screenshot.",
+    alt: "Placeholder image slot",
+  },
+];
+---
+
+<div class="gallery">
+  {
+    (items.length ? items : fallbackItems).map((item) => (
+      <figure>
+        <div class="media-frame" role="img" aria-label={item.alt} />
+        <figcaption>{item.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--lt-space-4);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .media-frame {
+    aspect-ratio: 4 / 3;
+    background:
+      linear-gradient(
+        135deg,
+        transparent 49%,
+        color-mix(in srgb, var(--lt-color-accent), transparent 72%) 50%,
+        transparent 51%
+      ),
+      var(--lt-color-surface-inset);
+    border: var(--site-hairline);
+    border-radius: var(--lt-radius-2);
+  }
+
+  figcaption {
+    color: var(--lt-color-text-subtle);
+    font-size: var(--lt-text-sm);
+    margin-block-start: var(--lt-space-2);
+  }
+
+  @media (max-width: 760px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import { visibleInListings, formatDate } from "@/lib/content";
+const events = (await getCollection("timeline"))
+  .filter((entry) => visibleInListings(entry.data))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const years = [
+  ...new Set(events.map((entry) => entry.data.date.getFullYear())),
+];
+---
+
+<BaseLayout title="Timeline"
+  ><PageIntro
+    eyebrow="Timeline"
+    title="A layered chronology."
+    description="Career, projects, writing, music, travel, personal, and site milestones without turning into a resume."
+  /><section class="container timeline-index">
+    {
+      years.map((year) => (
+        <section>
+          <h2>{year}</h2>
+          {events
+            .filter((entry) => entry.data.date.getFullYear() === year)
+            .map((entry) => (
+              <IndexRow
+                href="/timeline/"
+                title={entry.data.title}
+                description={entry.data.description}
+                tags={entry.data.tags}
+                meta={`${entry.data.timelineType} · ${formatDate(entry.data.date)}`}
+              />
+            ))}
+        </section>
+      ))
+    }
+  </section></BaseLayout
+>
+<style>
+  .timeline-index {
+    display: grid;
+    gap: var(--lt-space-8);
+  }
+  .timeline-index h2 {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-md);
+    color: var(--lt-color-accent);
+  }
+</style>

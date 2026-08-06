@@ -1,0 +1,191 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { exposePublicIndexes } from "@/config/features";
+import { visibleInListings } from "@/lib/content";
+const toItem = (
+  href: string,
+  type: string,
+  entry: {
+    data: {
+      title: string;
+      description: string;
+      tags: string[];
+      publishedAt?: Date;
+      updatedAt?: Date;
+    };
+  },
+) => ({
+  title: entry.data.title,
+  description: entry.data.description,
+  href,
+  type,
+  tags: entry.data.tags,
+  year:
+    entry.data.publishedAt?.getFullYear() ||
+    entry.data.updatedAt?.getFullYear() ||
+    "",
+});
+const writing = (await getCollection("writing"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => toItem(`/writing/${entry.slug}/`, entry.data.type, entry));
+const projects = (await getCollection("projects"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) =>
+    toItem(
+      `/projects/${entry.slug}/`,
+      `project · ${entry.data.projectType}`,
+      entry,
+    ),
+  );
+const work = (await getCollection("work"))
+  .filter(
+    (entry) =>
+      visibleInListings(entry.data) && entry.data.workType === "case-study",
+  )
+  .map((entry) => toItem(`/work/${entry.slug}/`, "work", entry));
+const collections = (await getCollection("collections"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => toItem(`/collections/${entry.slug}/`, "collection", entry));
+const ideas = (await getCollection("ideas"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => toItem(`/ideas/${entry.slug}/`, "idea", entry));
+const books = (await getCollection("books"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => toItem("/library/books/", "book", entry));
+const papers = (await getCollection("papers"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => toItem("/library/papers/", "paper", entry));
+const albums = (await getCollection("albums"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => toItem("/studio/music/albums/", "album", entry));
+const timeline = (await getCollection("timeline"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({
+    title: entry.data.title,
+    description: entry.data.description,
+    href: "/timeline/",
+    type: `timeline · ${entry.data.timelineType}`,
+    tags: entry.data.tags,
+    year: entry.data.date.getFullYear(),
+  }));
+const index = exposePublicIndexes()
+  ? [
+      ...writing,
+      ...projects,
+      ...work,
+      ...collections,
+      ...ideas,
+      ...books,
+      ...papers,
+      ...albums,
+      ...timeline,
+    ]
+  : [];
+---
+
+<BaseLayout title="Search"
+  ><PageIntro
+    eyebrow="Search"
+    title="Static search"
+    description="A tiny local filter over public, listed content. No hosted search provider."
+  />{
+    index.length ? (
+      <section class="container search-panel">
+        <>
+          <label for="q">Search the archive</label>
+          <input id="q" type="search" autocomplete="off" />
+          <p id="count" class="quiet" aria-live="polite" />
+          <ol id="results" />
+        </>
+      </section>
+    ) : (
+      <div class="container">
+        <EmptyState
+          title="Search is hidden for launch"
+          description="The public launch page is intentionally minimal."
+        />
+      </div>
+    )
+  }<script is:inline define:vars={{ index }}>
+    const q = document.querySelector("#q");
+    const results = document.querySelector("#results");
+    const count = document.querySelector("#count");
+    function render() {
+      const value = q.value.toLowerCase().trim();
+      const matches = index.filter(
+        (item) =>
+          !value ||
+          [
+            item.title,
+            item.description,
+            item.type,
+            item.year,
+            item.tags.join(" "),
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(value),
+      );
+      count.textContent = matches.length
+        ? `${matches.length} result${matches.length === 1 ? "" : "s"}`
+        : "No results yet.";
+      results.innerHTML = matches.length
+        ? matches
+            .map(
+              (item) =>
+                `<li><span>${item.type}${item.year ? ` · ${item.year}` : ""}</span><a href="${item.href}">${item.title}</a><p>${item.description}</p></li>`,
+            )
+            .join("")
+        : `<li><p>No matching public entries. Try a broader term.</p></li>`;
+    }
+    q.addEventListener("input", render);
+    render();
+  </script></BaseLayout
+>
+<style>
+  .search-panel {
+    display: grid;
+    gap: var(--lt-space-3);
+  }
+  label {
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-sm);
+  }
+  input {
+    background: var(--lt-color-surface);
+    border: var(--site-hairline);
+    border-radius: var(--lt-radius-2);
+    color: var(--lt-color-text);
+    min-block-size: 3rem;
+    padding-inline: var(--lt-space-4);
+  }
+  ol {
+    display: grid;
+    gap: var(--lt-space-4);
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    border-block-start: var(--site-hairline);
+    padding-block-start: var(--lt-space-3);
+  }
+  li span {
+    color: var(--lt-color-text-subtle);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    text-transform: uppercase;
+  }
+  li a {
+    display: block;
+    font-size: var(--lt-text-xl);
+    font-weight: 700;
+    margin-block-start: var(--lt-space-1);
+    text-decoration: none;
+  }
+  li p {
+    color: var(--lt-color-text-muted);
+  }
+</style>

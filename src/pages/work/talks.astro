@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import EmptyState from "@/components/EmptyState.astro";
+---
+
+<BaseLayout title="Talks" section="work"
+  ><PageIntro
+    eyebrow="Work"
+    title="Talks and appearances"
+    description="A future shelf for public talks."
+  /><div class="container">
+    <EmptyState
+      title="No verified talks listed yet"
+      description="Talks will be added once title, date, venue, and link are confirmed."
+    />
+  </div></BaseLayout
+>

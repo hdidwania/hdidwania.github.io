@@ -1,0 +1,80 @@
+---
+import StatusBadge from "@/components/StatusBadge.astro";
+import TagList from "@/components/TagList.astro";
+const {
+  href,
+  title,
+  description,
+  meta,
+  tags = [],
+  status,
+} = Astro.props as {
+  href: string;
+  title: string;
+  description: string;
+  meta?: string;
+  tags?: string[];
+  status?: string;
+};
+---
+
+<article class="index-row">
+  <div>
+    {meta && <p class="index-row__meta">{meta}</p>}
+    <h3><a href={href}>{title}</a></h3>
+    <p>{description}</p>
+  </div>
+  {
+    (status || tags.length > 0) && (
+      <div class="index-row__side">
+        {status && <StatusBadge label={status} tone={status} />}
+        {tags.length > 0 && <TagList tags={tags} />}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .index-row {
+    border-block-start: var(--site-hairline);
+    display: grid;
+    gap: var(--lt-space-3);
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.28fr);
+    padding-block: var(--lt-space-3);
+    min-inline-size: 0;
+  }
+
+  .index-row__meta {
+    color: var(--lt-color-text-subtle);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    margin: 0 0 var(--lt-space-2);
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  p {
+    color: var(--lt-color-text-muted);
+    margin-block-end: 0;
+  }
+
+  .index-row__side {
+    align-content: start;
+    display: grid;
+    gap: var(--lt-space-2);
+    justify-items: start;
+  }
+
+  @media (max-width: 760px) {
+    .index-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

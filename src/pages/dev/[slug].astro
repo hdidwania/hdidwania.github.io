@@ -1,0 +1,192 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import ContentCard from "@/components/ContentCard.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import StatusBadge from "@/components/StatusBadge.astro";
+import TagList from "@/components/TagList.astro";
+import Gallery from "@/components/Gallery.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import DraftBanner from "@/components/DraftBanner.astro";
+
+export function getStaticPaths() {
+  return import.meta.env.PROD ? [] : [{ params: { slug: "design-review" } }];
+}
+---
+
+<BaseLayout title="Design Review" grid="technical">
+  <PageIntro
+    variant="feature"
+    eyebrow="Development"
+    title="Design Review"
+    description="A development-only review surface for restrained typography, themes, rows, cards, prose, figures, galleries, and empty/draft states."
+  />
+  <section class="container review-grid">
+    <article class="surface review-panel">
+      <p class="eyebrow">Typography</p>
+      <h2>Compact display</h2>
+      <p>
+        Body text in the archive should remain readable in both light and dark
+        themes.
+      </p>
+      <p class="quiet">Metadata · labels · captions · compact index text</p>
+      <code>inline-code-token</code>
+    </article>
+    <article class="surface review-panel">
+      <p class="eyebrow">States</p>
+      <StatusBadge label="active" tone="active" />
+      <StatusBadge label="draft" tone="draft" />
+      <TagList tags={["speech", "archive", "luthier"]} />
+    </article>
+  </section>
+  <section class="container section">
+    <div class="review-grid">
+      <div>
+        <PageIntro
+          eyebrow="Compact"
+          title="A compact page intro"
+          description="This is the default for internal pages."
+        />
+      </div>
+      <div>
+        <PageIntro
+          variant="article"
+          eyebrow="Article"
+          title="A quiet article title wrapping across lines"
+          description="Article content should begin quickly."
+        />
+      </div>
+    </div>
+  </section>
+  <section class="container section">
+    <p class="eyebrow">Grid intensity</p>
+    <div class="grid-samples">
+      <div data-grid-sample="none">None</div>
+      <div data-grid-sample="subtle">Subtle</div>
+      <div data-grid-sample="technical">Technical</div>
+    </div>
+  </section>
+  <section class="container section">
+    <div class="grid two">
+      <ContentCard
+        href="/work/"
+        title="Case-study preview"
+        description="A restrained preview surface for work."
+        tags={["speech"]}
+        featured
+      />
+      <ContentCard
+        href="/library/"
+        title="Library preview"
+        description="A source-material row can stay compact."
+        tags={["library"]}
+      />
+    </div>
+  </section>
+  <section class="container section">
+    <IndexRow
+      href="/timeline/"
+      title="Timeline event"
+      description="Rows should stay dense but legible for archive-heavy pages."
+      meta="site · 2026"
+      tags={["timeline"]}
+    />
+    <IndexRow
+      href="/studio/music/albums/"
+      title="Album treatment"
+      description="Album and library rows should not become identical cards."
+      meta="music"
+      tags={["album"]}
+      status="queued"
+    />
+  </section>
+  <section class="container section">
+    <DraftBanner show />
+    <Gallery />
+    <EmptyState
+      title="Empty state"
+      description="A polished public empty state that does not expose editorial TODOs."
+    />
+  </section>
+  <section class="prose-container prose">
+    <h2>Prose</h2>
+    <p>
+      This paragraph checks long-form reading color, measure, rhythm, and link
+      treatment with <a href="/writing/">an inline link</a>.
+    </p>
+    <blockquote>
+      Pull quotes should feel editorial rather than decorative.
+    </blockquote>
+    <pre><code>const theme = "luthier";</code></pre>
+  </section>
+</BaseLayout>
+
+<style>
+  .review-grid {
+    display: grid;
+    gap: var(--lt-space-5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-panel {
+    padding: var(--lt-space-5);
+  }
+
+  .review-panel h2 {
+    font-family: var(--lt-font-serif);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1;
+    margin-block: var(--lt-space-3);
+  }
+
+  .grid-samples {
+    display: grid;
+    gap: var(--lt-space-3);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-samples div {
+    border: var(--site-hairline);
+    min-block-size: 8rem;
+    padding: var(--lt-space-3);
+  }
+
+  [data-grid-sample="subtle"] {
+    background:
+      linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--lt-color-accent), transparent 97%) 1px,
+          transparent 1px
+        )
+        0 0 / 32px 32px,
+      var(--lt-color-bg);
+  }
+
+  [data-grid-sample="technical"] {
+    background:
+      linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--lt-color-accent), transparent 92%) 1px,
+          transparent 1px
+        )
+        0 0 / 24px 24px,
+      linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--lt-color-blue), transparent 95%) 1px,
+          transparent 1px
+        )
+        0 0 / 24px 24px,
+      var(--lt-color-bg);
+  }
+
+  @media (max-width: 760px) {
+    .review-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-samples {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

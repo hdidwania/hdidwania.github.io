@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+const sections = [
+  "Computing",
+  "Software",
+  "Audio and music",
+  "Photography",
+  "Workspace",
+  "Reading and notes",
+  "Fitness",
+];
+---
+
+<BaseLayout title="Uses" section="about"
+  ><PageIntro
+    eyebrow="About"
+    title="Uses"
+    description="Tools, setup, and objects can live here once they are useful to describe publicly."
+  /><section class="container grid three">
+    {
+      sections.map((title) => (
+        <article class="surface" style="padding:var(--lt-space-5)">
+          <>
+            <h2>{title}</h2>
+            <p class="quiet">
+              Reserved for selected notes, not an exhaustive inventory.
+            </p>
+          </>
+        </article>
+      ))
+    }
+  </section></BaseLayout
+>

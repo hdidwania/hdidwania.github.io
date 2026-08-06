@@ -1,0 +1,102 @@
+---
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import ThemeScript from "@/components/ThemeScript.astro";
+import { siteConfig } from "@/config/site";
+import { siteFeatures } from "@/config/features";
+import "@/styles/global.css";
+import "@/styles/prose.css";
+
+const {
+  title = siteConfig.name,
+  description = siteConfig.description,
+  section = "",
+  canonicalPath = Astro.url.pathname,
+  grid = "none",
+} = Astro.props;
+
+const pageTitle =
+  title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+const isMinimalLaunchRedirect =
+  siteFeatures.minimalLaunch &&
+  import.meta.env.PROD &&
+  canonicalPath !== "/" &&
+  canonicalPath !== "/404.html";
+const canonical = new URL(
+  isMinimalLaunchRedirect ? "/" : canonicalPath,
+  siteConfig.siteUrl,
+).toString();
+const noindex = siteFeatures.minimalLaunch && canonicalPath !== "/";
+const headTitle = isMinimalLaunchRedirect ? siteConfig.name : pageTitle;
+const headDescription = isMinimalLaunchRedirect
+  ? siteConfig.description
+  : description;
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-theme="light"
+  data-theme-mode="system"
+  data-density="comfortable"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{headTitle}</title>
+    <meta name="description" content={headDescription} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {
+      isMinimalLaunchRedirect && (
+        <meta http-equiv="refresh" content="0; url=/" />
+      )
+    }
+    <link rel="canonical" href={canonical} />
+    {
+      !siteFeatures.minimalLaunch && (
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Himansu Didwania RSS"
+          href="/rss.xml"
+        />
+      )
+    }
+    <meta property="og:title" content={headTitle} />
+    <meta property="og:description" content={headDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content={new URL(siteConfig.ogImage, siteConfig.siteUrl).toString()}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ThemeScript />
+  </head>
+  <body>
+    {
+      isMinimalLaunchRedirect ? (
+        <main class="minimal-redirect" aria-labelledby="redirect-title">
+          <p class="eyebrow">Himansu Didwania</p>
+          <h1 id="redirect-title">Redirecting home.</h1>
+          <p>
+            <a href="/">Go to the homepage</a>.
+          </p>
+        </main>
+      ) : (
+        <>
+          <a class="skip-link button-link" href="#main">
+            Skip to content
+          </a>
+          <div class="site-shell" data-grid={grid}>
+            <SiteHeader section={section} />
+            <main id="main" class="main">
+              <slot />
+            </main>
+            <SiteFooter />
+          </div>
+        </>
+      )
+    }
+  </body>
+</html>

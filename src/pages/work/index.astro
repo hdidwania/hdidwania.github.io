@@ -1,0 +1,109 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import ContentCard from "@/components/ContentCard.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import Timeline from "@/components/Timeline.astro";
+import { careerTimeline } from "@/data/career";
+import { visibleInListings } from "@/lib/content";
+
+const work = (await getCollection("work")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+const cases = work.filter((entry) => entry.data.workType === "case-study");
+const researchThemes = [
+  "Multilingual speech generation",
+  "Expressive and conversational speech",
+  "Evaluation of generated speech",
+  "Speech for Indian languages",
+  "Efficient and on-device generation",
+  "Data systems for generative models",
+  "Research-to-production engineering",
+];
+---
+
+<BaseLayout
+  title="Work"
+  section="work"
+  description="Selected work, research, publications, talks, open source, and career timeline."
+  grid="subtle"
+>
+  <PageIntro
+    eyebrow="Work"
+    title="Problems and themes I have spent years thinking about."
+    description="Speech systems, multilingual AI, evaluation, and research-to-production engineering."
+  />
+  <section class="container section">
+    <SectionHeader title="Selected work" />
+    {
+      cases
+        .slice(0, 5)
+        .map((entry) => (
+          <IndexRow
+            href={`/work/${entry.slug}/`}
+            title={entry.data.title}
+            description={entry.data.description}
+            tags={entry.data.tags}
+            meta="Case study"
+          />
+        ))
+    }
+  </section>
+  <section class="container section">
+    <SectionHeader
+      title="Research themes"
+      description="Themes that connect the case studies, notes, and future writing."
+    />
+    <div class="theme-ledger">
+      {researchThemes.map((theme) => <a href="/work/research/">{theme}</a>)}
+    </div>
+  </section>
+  <section class="container section">
+    <SectionHeader title="Systems, leadership, and public shelves" />
+    <div class="grid three">
+      <ContentCard
+        href="/work/research/"
+        title="Research"
+        description="Research experience and future public notes."
+      />
+      <ContentCard
+        href="/work/publications/"
+        title="Publications"
+        description="A verified publications shelf for later."
+      />
+      <ContentCard
+        href="/work/talks/"
+        title="Talks"
+        description="A verified talks and appearances shelf for later."
+      />
+      <ContentCard
+        href="/work/open-source/"
+        title="Open source"
+        description="Public repositories and contributions after review."
+      />
+    </div>
+  </section>
+  <section class="container section">
+    <SectionHeader title="Career timeline" />
+    <Timeline items={careerTimeline} />
+  </section>
+</BaseLayout>
+<style>
+  .theme-ledger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lt-space-3);
+  }
+  .theme-ledger a {
+    border-block-start: var(--site-hairline);
+    padding-block-start: var(--lt-space-3);
+    text-decoration: none;
+  }
+  @media (max-width: 760px) {
+    .theme-ledger {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

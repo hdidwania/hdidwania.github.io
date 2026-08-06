@@ -1,0 +1,71 @@
+---
+type TimelineItem = {
+  period: string;
+  label: string;
+  role: string;
+  note: string;
+  url?: string;
+};
+const { items = [] } = Astro.props as { items?: TimelineItem[] };
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li>
+        <span>{item.period}</span>
+        <div>
+          <h3>{item.url ? <a href={item.url}>{item.label}</a> : item.label}</h3>
+          <p>
+            <strong>{item.role}</strong> · {item.note}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    border-inline-start: 1px solid var(--lt-color-border);
+    display: grid;
+    gap: var(--lt-space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 var(--lt-space-5);
+  }
+
+  li {
+    display: grid;
+    gap: var(--lt-space-2);
+    min-inline-size: 0;
+    position: relative;
+  }
+
+  li::before {
+    background: var(--lt-color-accent);
+    border-radius: 50%;
+    content: "";
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    inset-block-start: 0.45rem;
+    inset-inline-start: calc(-1 * var(--lt-space-5) - 0.3rem);
+    position: absolute;
+  }
+
+  span {
+    color: var(--lt-color-text-subtle);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    color: var(--lt-color-text-muted);
+    margin: 0;
+  }
+</style>

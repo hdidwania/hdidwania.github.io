@@ -1,0 +1,22 @@
+---
+const { tags = [], limit = 2 } = Astro.props as {
+  tags?: string[];
+  limit?: number;
+};
+const visibleTags = tags.slice(0, limit);
+---
+
+{
+  visibleTags.length > 0 && (
+    <span class="tag-list">{visibleTags.join(" · ")}</span>
+  )
+}
+
+<style>
+  .tag-list {
+    color: var(--lt-color-text-subtle);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    text-transform: uppercase;
+  }
+</style>

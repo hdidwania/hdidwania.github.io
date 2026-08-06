@@ -1,0 +1,78 @@
+---
+const { enabled = true } = Astro.props as { enabled?: boolean };
+---
+
+{
+  enabled && (
+    <label class="theme-control">
+      <span>Theme</span>
+      <select data-theme-select aria-label="Theme preference">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  )
+}
+
+<script is:inline>
+  (() => {
+    const storageKey = "portfolio-theme";
+    const root = document.documentElement;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const select = document.querySelector("[data-theme-select]");
+
+    function storedMode() {
+      const value = localStorage.getItem(storageKey);
+      return value === "light" || value === "dark" || value === "system"
+        ? value
+        : "system";
+    }
+
+    function resolvedTheme(mode) {
+      return mode === "system" ? (media.matches ? "dark" : "light") : mode;
+    }
+
+    function apply(mode) {
+      const theme = resolvedTheme(mode);
+      root.dataset.theme = theme;
+      root.dataset.themeMode = mode;
+      root.style.colorScheme = theme;
+      if (select) select.value = mode;
+    }
+
+    select?.addEventListener("change", () => {
+      localStorage.setItem(storageKey, select.value);
+      apply(select.value);
+    });
+
+    media.addEventListener("change", () => {
+      if (storedMode() === "system") apply("system");
+    });
+
+    apply(storedMode());
+  })();
+</script>
+
+<style>
+  .theme-control {
+    align-items: center;
+    color: var(--lt-color-text-subtle);
+    display: inline-flex;
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    gap: var(--lt-space-2);
+  }
+
+  select {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-block-end: 1px solid var(--lt-color-border);
+    border-radius: 0;
+    color: var(--lt-color-text-muted);
+    cursor: pointer;
+    font: inherit;
+    padding: 0.15rem 1rem 0.15rem 0;
+  }
+</style>

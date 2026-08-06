@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import DraftBanner from "@/components/DraftBanner.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleByUrl } from "@/lib/content";
+export async function getStaticPaths() {
+  const entries = (await getCollection("collections")).filter((entry) =>
+    visibleByUrl(entry.data),
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalPath={`/collections/${entry.slug}/`}
+  ><article class="container">
+    <DraftBanner show={entry.data.draft} /><PageIntro
+      eyebrow={entry.data.collectionType}
+      title={entry.data.title}
+      description={entry.data.description}
+    /><div class="prose"><Content /></div>{
+      entry.data.items.length ? (
+        entry.data.items.map((item) => (
+          <IndexRow
+            href={item.url || "#"}
+            title={item.title}
+            description={item.description || item.note || "Curated item."}
+            meta={item.referenceType}
+          />
+        ))
+      ) : (
+        <EmptyState title="No public items yet" />
+      )
+    }
+  </article></BaseLayout
+>

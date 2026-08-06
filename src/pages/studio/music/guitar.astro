@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import EmptyState from "@/components/EmptyState.astro";
+---
+
+<BaseLayout title="Guitar" section="studio"
+  ><PageIntro
+    eyebrow="Music"
+    title="Guitar"
+    description="Beginner/intermediate guitar practice, songs learned, techniques, gear, and recordings later."
+  /><div class="container">
+    <EmptyState
+      title="Practice notes will come later"
+      description="No skill claims or recordings are fabricated in this foundation."
+    />
+  </div></BaseLayout
+>

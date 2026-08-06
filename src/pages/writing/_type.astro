@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import ContentCard from "@/components/ContentCard.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleInListings, sortByDate } from "@/lib/content";
+const { type, title, description } = Astro.props;
+const writing = sortByDate(
+  (await getCollection("writing")).filter(
+    (entry) => visibleInListings(entry.data) && entry.data.type === type,
+  ),
+);
+---
+
+<BaseLayout title={title} section="writing"
+  ><PageIntro
+    eyebrow="Writing"
+    title={title}
+    description={description}
+  /><section class="container grid three">
+    {
+      writing.length ? (
+        writing.map((entry) => (
+          <ContentCard
+            href={`/writing/${entry.slug}/`}
+            title={entry.data.title}
+            description={entry.data.description}
+            date={entry.data.publishedAt}
+            tags={entry.data.tags}
+          />
+        ))
+      ) : (
+        <EmptyState />
+      )
+    }
+  </section></BaseLayout
+>

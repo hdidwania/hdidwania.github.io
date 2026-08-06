@@ -1,0 +1,30 @@
+---
+const {
+  title = "Nothing published yet",
+  description = "This section has a prepared structure and will be filled when the material is ready.",
+} = Astro.props;
+---
+
+<div class="empty-state">
+  <p class="eyebrow">Quiet shelf</p>
+  <h2>{title}</h2>
+  <p>{description}</p>
+</div>
+
+<style>
+  .empty-state {
+    background: var(--lt-color-surface);
+    border: var(--site-hairline);
+    border-radius: var(--lt-radius-3);
+    padding: var(--lt-space-6);
+  }
+
+  h2 {
+    margin-block: 0 var(--lt-space-2);
+  }
+
+  p:last-child {
+    color: var(--lt-color-text-muted);
+    margin: 0;
+  }
+</style>

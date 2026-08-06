@@ -1,0 +1,59 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import { visibleInListings } from "@/lib/content";
+const books = (await getCollection("books")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+const papers = (await getCollection("papers")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+const paths = (await getCollection("learningPaths")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+---
+
+<BaseLayout title="Library" section="library"
+  ><PageIntro
+    eyebrow="Library"
+    title="Books, papers, articles, and talks I want to remember and return to."
+    description="Library is source material and curation. Reading notes live in Writing."
+  /><section class="container">
+    {
+      [
+        ["Books", "/library/books/", "Books and worlds as source material."],
+        ["Papers", "/library/papers/", "Research papers and related notes."],
+        [
+          "Learning paths",
+          "/library/learning-paths/",
+          "Ordered resources around a theme.",
+        ],
+      ].map(([title, href, description]) => (
+        <IndexRow href={href} title={title} description={description} />
+      ))
+    }
+  </section><section class="container section">
+    <h2 class="small-heading">Recently added</h2>{
+      [...books, ...papers, ...paths]
+        .slice(0, 6)
+        .map((entry) => (
+          <IndexRow
+            href={`/${entry.collection === "books" ? "library/books" : entry.collection === "papers" ? "library/papers" : "library/learning-paths"}/`}
+            title={entry.data.title}
+            description={entry.data.description}
+            tags={entry.data.tags}
+            meta={entry.collection}
+          />
+        ))
+    }
+  </section></BaseLayout
+>
+<style>
+  .small-heading {
+    font-family: var(--lt-font-serif);
+    font-size: var(--lt-text-2xl);
+    font-weight: 500;
+  }
+</style>

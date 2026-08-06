@@ -1,0 +1,85 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import { visibleInListings, sortByDate } from "@/lib/content";
+const writing = (await getCollection("writing"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({
+    ...entry,
+    href: `/writing/${entry.slug}/`,
+    kind: entry.data.type,
+  }));
+const projects = (await getCollection("projects"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({
+    ...entry,
+    href: `/projects/${entry.slug}/`,
+    kind: "project",
+  }));
+const work = (await getCollection("work"))
+  .filter(
+    (entry) =>
+      visibleInListings(entry.data) && entry.data.workType === "case-study",
+  )
+  .map((entry) => ({ ...entry, href: `/work/${entry.slug}/`, kind: "work" }));
+const collections = (await getCollection("collections"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({
+    ...entry,
+    href: `/collections/${entry.slug}/`,
+    kind: "collection",
+  }));
+const ideas = (await getCollection("ideas"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({ ...entry, href: `/ideas/${entry.slug}/`, kind: "idea" }));
+const timeline = (await getCollection("timeline"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({
+    ...entry,
+    href: "/timeline/",
+    kind: entry.data.timelineType,
+    data: { ...entry.data, publishedAt: entry.data.date },
+  }));
+const books = (await getCollection("books"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({ ...entry, href: "/library/books/", kind: "book" }));
+const papers = (await getCollection("papers"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({ ...entry, href: "/library/papers/", kind: "paper" }));
+const albums = (await getCollection("albums"))
+  .filter((entry) => visibleInListings(entry.data))
+  .map((entry) => ({ ...entry, href: "/studio/music/albums/", kind: "album" }));
+const items = sortByDate([
+  ...writing,
+  ...projects,
+  ...work,
+  ...collections,
+  ...ideas,
+  ...timeline,
+  ...books,
+  ...papers,
+  ...albums,
+]);
+---
+
+<BaseLayout title="Archive"
+  ><PageIntro
+    eyebrow="Archive"
+    title="Search-first public archive"
+    description="A unified chronological shelf across work, projects, writing, Studio, Library, Collections, Ideas, and Timeline."
+  /><section class="container">
+    {
+      items.map((entry) => (
+        <IndexRow
+          href={entry.href}
+          title={entry.data.title}
+          description={entry.data.description}
+          tags={entry.data.tags}
+          meta={entry.kind}
+        />
+      ))
+    }
+  </section></BaseLayout
+>

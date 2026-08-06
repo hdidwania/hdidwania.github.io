@@ -1,0 +1,36 @@
+---
+import { siteConfig } from "@/config/site";
+import { siteFeatures } from "@/config/features";
+
+const {
+  from,
+  to,
+  label = "canonical page",
+} = Astro.props as { from: string; to: string; label?: string };
+const target = siteFeatures.minimalLaunch && import.meta.env.PROD ? "/" : to;
+const canonical = new URL(target, siteConfig.siteUrl).toString();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {
+      siteFeatures.minimalLaunch && (
+        <meta name="robots" content="noindex,nofollow" />
+      )
+    }
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <title>Moved · Himansu Didwania</title>
+  </head>
+  <body>
+    <main>
+      <h1>Redirecting home.</h1>
+      <p>
+        <code>{from}</code> now lives at <a href={target}
+          >{siteFeatures.minimalLaunch ? "the homepage" : label}</a
+        >.
+      </p>
+    </main>
+  </body>
+</html>

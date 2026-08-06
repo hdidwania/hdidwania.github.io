@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import EmptyState from "@/components/EmptyState.astro";
+---
+
+<BaseLayout title="Research" section="work"
+  ><PageIntro
+    eyebrow="Work"
+    title="Research"
+    description="A shelf for public research experience and notes."
+  /><div class="container">
+    <EmptyState
+      title="Research details need review"
+      description="AI4Bharat and academic lab experience are represented in the timeline; exact public research entries will be added after verification."
+    />
+  </div></BaseLayout
+>

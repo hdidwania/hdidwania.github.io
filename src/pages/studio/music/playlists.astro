@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import EmptyState from "@/components/EmptyState.astro";
+---
+
+<BaseLayout title="Playlists" section="studio"
+  ><PageIntro
+    eyebrow="Music"
+    title="Playlists"
+    description="Future public playlists and listening paths, without platform integration."
+  /><div class="container">
+    <EmptyState title="No public playlists yet" />
+  </div></BaseLayout
+>

@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleInListings } from "@/lib/content";
+const artists = (await getCollection("artists")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+---
+
+<BaseLayout title="Artists" section="studio"
+  ><PageIntro
+    eyebrow="Music"
+    title="Artists"
+    description="A lightweight artist index for music notes and collections."
+  /><section class="container">
+    {
+      artists.length ? (
+        artists.map((entry) => (
+          <IndexRow
+            href="/studio/music/artists/"
+            title={entry.data.name}
+            description={entry.data.description}
+            tags={entry.data.tags}
+            meta={entry.data.genres.join(" · ")}
+          />
+        ))
+      ) : (
+        <EmptyState title="No public artist entries yet" />
+      )
+    }
+  </section></BaseLayout
+>

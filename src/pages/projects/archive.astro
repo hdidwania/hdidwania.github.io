@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import { visibleInListings } from "@/lib/content";
+const projects = (await getCollection("projects")).filter(
+  (entry) =>
+    visibleInListings(entry.data) && entry.data.projectStatus === "archived",
+);
+---
+
+<BaseLayout title="Project Archive" section="projects"
+  ><PageIntro
+    eyebrow="Projects"
+    title="Archive"
+    description="Earlier and paused project records."
+  /><section class="container">
+    {
+      projects.map((entry) => (
+        <IndexRow
+          href={`/projects/${entry.slug}/`}
+          title={entry.data.title}
+          description={entry.data.description}
+          status={entry.data.projectStatus}
+          tags={entry.data.tags}
+          meta={entry.data.projectType}
+        />
+      ))
+    }
+  </section></BaseLayout
+>

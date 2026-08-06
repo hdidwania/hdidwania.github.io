@@ -1,0 +1,91 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+/* Editorial copy: manually review before launch. */
+const currentWork =
+  "I’m Himansu Didwania, a Founding Engineer at Sarvam AI. I work on speech synthesis, multilingual AI, and the path from research systems to production.";
+const outsideWork =
+  "Outside work, I spend time with heavy music, fantasy, photography, and guitar.";
+---
+
+<BaseLayout
+  title="Himansu Didwania"
+  description={siteConfig.description}
+  section="home"
+  grid="none"
+>
+  <section class="minimal-home container" aria-labelledby="home-title">
+    <p class="eyebrow">Speech · Systems · AI</p>
+    <h1 id="home-title">Himansu Didwania</h1>
+    <div class="intro-copy">
+      <p>{currentWork}</p>
+      <p>{outsideWork}</p>
+    </div>
+    <nav class="external-links" aria-label="External links">
+      <a href={`mailto:${siteConfig.email}`}>Email</a>
+      <a href={siteConfig.githubUrl}>GitHub</a>
+      <a href={siteConfig.linkedInUrl}>LinkedIn</a>
+      <a href={siteConfig.twitterUrl}>Twitter</a>
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .minimal-home {
+    display: grid;
+    gap: var(--lt-space-4);
+    max-inline-size: 760px;
+    padding-block: clamp(3rem, 10vw, 7rem);
+  }
+
+  h1 {
+    font-family: var(--lt-font-serif);
+    font-size: clamp(3.1rem, 9vw, 5rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 0.98;
+    margin: 0;
+  }
+
+  .intro-copy {
+    display: grid;
+    gap: var(--lt-space-3);
+    max-inline-size: 62ch;
+  }
+
+  .intro-copy p {
+    color: var(--lt-color-text-muted);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .intro-copy .quiet {
+    color: var(--lt-color-text-subtle);
+    font-size: var(--lt-text-md);
+  }
+
+  .external-links {
+    border-block-start: var(--site-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-4);
+    margin-block-start: var(--lt-space-3);
+    padding-block-start: var(--lt-space-4);
+  }
+
+  .external-links a {
+    color: var(--lt-color-text-muted);
+  }
+
+  @media (max-width: 560px) {
+    .minimal-home {
+      padding-block: var(--lt-space-8);
+    }
+
+    h1 {
+      font-size: clamp(2.75rem, 15vw, 3.4rem);
+    }
+  }
+</style>

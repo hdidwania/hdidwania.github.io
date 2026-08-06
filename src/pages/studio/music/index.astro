@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import ContentCard from "@/components/ContentCard.astro";
+import { musicArtists } from "@/data/personal";
+---
+
+<BaseLayout title="Music" section="studio"
+  ><PageIntro
+    eyebrow="Studio"
+    title="Music"
+    description="Artists, albums, listening notes, concerts, guitar, playlists, equipment, and music writing."
+  /><section class="container">
+    <div class="artist-list">
+      {musicArtists.map((artist) => <span>{artist}</span>)}
+    </div><div class="grid three">
+      <ContentCard
+        href="/studio/music/artists/"
+        title="Artists"
+        description="A lightweight artist index."
+      /><ContentCard
+        href="/studio/music/albums/"
+        title="Albums"
+        description="Album notes and future collections."
+      /><ContentCard
+        href="/studio/music/listening/"
+        title="Current listening"
+        description="A small current shelf."
+      /><ContentCard
+        href="/studio/music/concerts/"
+        title="Concerts"
+        description="Attended, upcoming, and missed shows."
+      /><ContentCard
+        href="/studio/music/guitar/"
+        title="Guitar"
+        description="Practice notes and future recordings."
+      /><ContentCard
+        href="/studio/music/equipment/"
+        title="Equipment"
+        description="Audio and guitar gear, once verified."
+      />
+    </div>
+  </section></BaseLayout
+>
+<style>
+  .artist-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2);
+    margin-block-end: var(--lt-space-6);
+  }
+  .artist-list span {
+    border: var(--site-hairline);
+    border-radius: var(--lt-radius-round);
+    padding: 0.3rem 0.65rem;
+    color: var(--lt-color-text-muted);
+  }
+</style>

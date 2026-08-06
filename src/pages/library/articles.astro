@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleInListings } from "@/lib/content";
+const articles = (await getCollection("articles")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+---
+
+<BaseLayout title="Articles" section="library"
+  ><PageIntro
+    eyebrow="Library"
+    title="Essays and articles"
+    description="Source material worth revisiting."
+  /><section class="container">
+    {
+      articles.length ? (
+        articles.map((entry) => (
+          <IndexRow
+            href="/library/articles/"
+            title={entry.data.title}
+            description={entry.data.description}
+            tags={entry.data.tags}
+            meta={entry.data.publication || entry.data.author}
+          />
+        ))
+      ) : (
+        <EmptyState title="No public articles yet" />
+      )
+    }
+  </section></BaseLayout
+>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleInListings } from "@/lib/content";
+const paths = (await getCollection("learningPaths")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+---
+
+<BaseLayout title="Learning Paths" section="library"
+  ><PageIntro
+    eyebrow="Library"
+    title="Learning paths"
+    description="Ordered resources around themes."
+  /><section class="container">
+    {
+      paths.length ? (
+        paths.map((entry) => (
+          <IndexRow
+            href="/library/learning-paths/"
+            title={entry.data.title}
+            description={entry.data.description}
+            tags={entry.data.tags}
+            meta={entry.data.theme}
+            status={entry.data.pathStatus}
+          />
+        ))
+      ) : (
+        <EmptyState title="No public learning paths yet" />
+      )
+    }
+  </section></BaseLayout
+>

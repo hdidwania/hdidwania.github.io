@@ -1,0 +1,47 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import DraftBanner from "@/components/DraftBanner.astro";
+import { visibleByUrl } from "@/lib/content";
+export async function getStaticPaths() {
+  const entries = (await getCollection("ideas")).filter((entry) =>
+    visibleByUrl(entry.data),
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalPath={`/ideas/${entry.slug}/`}
+  ><article class="prose-container">
+    <DraftBanner show={entry.data.draft} /><PageIntro
+      narrow
+      eyebrow={`${entry.data.ideaType} · ${entry.data.ideaStatus}`}
+      title={entry.data.title}
+      description={entry.data.description}
+    /><div class="surface idea-meta">
+      <p>{entry.data.motivation}</p><p>
+        <strong>Next:</strong>
+        {entry.data.nextStep}
+      </p>
+    </div><div class="prose"><Content /></div>
+  </article></BaseLayout
+>
+<style>
+  .idea-meta {
+    padding: var(--lt-space-4);
+    margin-block-end: var(--lt-space-5);
+  }
+  .idea-meta p {
+    margin-block: 0.3rem;
+    color: var(--lt-color-text-muted);
+  }
+</style>

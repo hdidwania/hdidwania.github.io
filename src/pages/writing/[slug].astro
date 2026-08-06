@@ -1,0 +1,72 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import DraftBanner from "@/components/DraftBanner.astro";
+import { visibleByUrl, formatDate, readingTime } from "@/lib/content";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("writing")).filter((entry) =>
+    visibleByUrl(entry.data),
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  section="writing"
+  canonicalPath={`/writing/${entry.slug}/`}
+  grid="none"
+>
+  <article class="prose-container">
+    <DraftBanner show={entry.data.draft} />
+    <PageIntro
+      narrow
+      variant="article"
+      eyebrow={entry.data.type}
+      title={entry.data.title}
+      description={entry.data.description}
+    />
+    <div class="article-meta">
+      <span>{entry.data.type}</span><span
+        >{formatDate(entry.data.publishedAt)}</span
+      ><span>{readingTime(entry.body)}</span>{
+        entry.data.updatedAt && (
+          <span>Updated {formatDate(entry.data.updatedAt)}</span>
+        )
+      }
+    </div>
+    <div class="prose"><Content /></div>
+    <nav class="article-nav" aria-label="Writing navigation">
+      <a href="/writing/">← Writing index</a>
+    </nav>
+  </article>
+</BaseLayout>
+<style>
+  .article-meta {
+    border-block-start: var(--site-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-3);
+    margin-block-end: var(--lt-space-5);
+    padding-block-start: var(--lt-space-2);
+  }
+  .article-meta span {
+    color: var(--lt-color-text-subtle);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    text-transform: uppercase;
+  }
+  .article-nav {
+    border-block-start: var(--site-hairline);
+    margin-block-start: var(--lt-space-8);
+    padding-block-start: var(--lt-space-3);
+  }
+</style>

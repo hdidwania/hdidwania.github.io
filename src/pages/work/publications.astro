@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import EmptyState from "@/components/EmptyState.astro";
+---
+
+<BaseLayout title="Publications" section="work"
+  ><PageIntro
+    eyebrow="Work"
+    title="Publications"
+    description="Verified papers and links will live here."
+  /><div class="container">
+    <EmptyState
+      title="No verified publications listed yet"
+      description="This avoids inventing venues, titles, or dates."
+    />
+  </div></BaseLayout
+>

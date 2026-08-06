@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import { siteConfig } from "@/config/site";
+---
+
+<BaseLayout title="Open Source" section="work"
+  ><PageIntro
+    eyebrow="Work"
+    title="Open source"
+    description="Public repositories and contributions, with a fuller curated list to come."
+  /><div class="container">
+    <a class="button-link" href={siteConfig.githubUrl}>GitHub profile</a>
+  </div></BaseLayout
+>

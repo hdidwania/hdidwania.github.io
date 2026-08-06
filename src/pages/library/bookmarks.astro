@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleInListings } from "@/lib/content";
+const bookmarks = (await getCollection("bookmarks")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+---
+
+<BaseLayout title="Bookmarks" section="library"
+  ><PageIntro
+    eyebrow="Library"
+    title="Bookmarks"
+    description="Useful references and tools."
+  /><section class="container">
+    {
+      bookmarks.length ? (
+        bookmarks.map((entry) => (
+          <IndexRow
+            href="/library/bookmarks/"
+            title={entry.data.title}
+            description={entry.data.description}
+            tags={entry.data.tags}
+            meta={entry.data.bookmarkType}
+          />
+        ))
+      ) : (
+        <EmptyState title="No public bookmarks yet" />
+      )
+    }
+  </section></BaseLayout
+>

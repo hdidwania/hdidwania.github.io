@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import { formatDate } from "@/lib/content";
+const [now] = (await getCollection("now")).sort(
+  (a, b) =>
+    (b.data.updatedAt?.valueOf() ?? 0) - (a.data.updatedAt?.valueOf() ?? 0),
+);
+const groups: Array<[string, string[]]> = [
+  ["Building", now.data.building],
+  ["Thinking about", now.data.thinking],
+  ["Learning", now.data.learning],
+  ["Listening", now.data.listening],
+  ["Reading", now.data.reading],
+  ["Practising", now.data.practising],
+  ["Looking forward to", now.data.lookingForward],
+];
+---
+
+<BaseLayout title="Now" section="about"
+  ><PageIntro
+    eyebrow={`Last updated ${formatDate(now.data.updatedAt)}`}
+    title="Now"
+    description={now.data.description}
+  /><section class="container grid two">
+    {
+      groups.map(([label, items]) => (
+        <div class="surface now-card">
+          <>
+            <h2>{label}</h2>
+            <ul>
+              {items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </>
+        </div>
+      ))
+    }
+  </section></BaseLayout
+>
+<style>
+  .now-card {
+    padding: var(--lt-space-5);
+  }
+  .now-card h2 {
+    margin-block-start: 0;
+  }
+</style>

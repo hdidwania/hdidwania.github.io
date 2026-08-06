@@ -1,0 +1,64 @@
+---
+import { siteConfig } from "@/config/site";
+import { siteFeatures } from "@/config/features";
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p>
+      {
+        siteFeatures.minimalLaunch ? (
+          "Built with Astro and Luthier."
+        ) : (
+          <>
+            <strong>Himansu Didwania</strong> · Speech systems, music, ideas,
+            and personal tools.
+          </>
+        )
+      }
+    </p>
+    {
+      !siteFeatures.minimalLaunch && (
+        <nav aria-label="Footer navigation">
+          <a href={`mailto:${siteConfig.email}`}>Email</a>
+          <a href={siteConfig.githubUrl}>GitHub</a>
+          <a href={siteConfig.linkedInUrl}>LinkedIn</a>
+          <a href={siteConfig.twitterUrl}>Twitter</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/now/">Now</a>
+          <a href="/archive/">Archive</a>
+          <a href="/colophon/">Colophon</a>
+        </nav>
+      )
+    }
+    {!siteFeatures.minimalLaunch && <p class="quiet">Updated July 2026</p>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-block-start: var(--site-hairline);
+    padding-block: var(--lt-space-5);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--lt-space-2);
+    inline-size: min(var(--site-max), calc(100% - 2rem));
+    margin-inline: auto;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lt-space-2) var(--lt-space-4);
+  }
+
+  nav a {
+    color: var(--lt-color-text-muted);
+  }
+</style>

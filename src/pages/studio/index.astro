@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import IndexRow from "@/components/IndexRow.astro";
+import { personalConstellation } from "@/data/personal";
+---
+
+<BaseLayout
+  title="Studio"
+  section="studio"
+  description="Music, photography, spaces, personal systems, and lived interests."
+>
+  <PageIntro
+    eyebrow="Studio"
+    title="The things I practise, collect, and return to outside work."
+    description="Music, photography, books, spaces, and the practices that sit beside my work."
+  />
+  <section class="container studio-index">
+    {
+      personalConstellation.map((item) => (
+        <IndexRow
+          href={item.href}
+          title={item.title}
+          description={item.detail}
+        />
+      ))
+    }
+    <IndexRow
+      href="/studio/objects/"
+      title="Objects"
+      description="Tools, instruments, books, photographs, furniture, and small things with meaning."
+    />
+  </section>
+</BaseLayout>
+
+<style>
+  .studio-index {
+    max-inline-size: 900px;
+  }
+</style>

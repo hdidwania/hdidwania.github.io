@@ -1,0 +1,27 @@
+---
+const { label = "draft", tone = "neutral" } = Astro.props;
+---
+
+<span class={`status status--${tone}`}>{label}</span>
+
+<style>
+  .status {
+    color: var(--lt-color-text-muted);
+    display: inline-flex;
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-xs);
+    line-height: 1;
+    padding: 0;
+    text-transform: uppercase;
+  }
+
+  .status--active,
+  .status--public {
+    color: var(--lt-color-moss);
+  }
+
+  .status--draft,
+  .status--incubating {
+    color: var(--lt-color-accent);
+  }
+</style>

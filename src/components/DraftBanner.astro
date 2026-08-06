@@ -1,0 +1,26 @@
+---
+const { show = false } = Astro.props;
+---
+
+{
+  show && (
+    <aside class="draft-banner">
+      Draft content. This page is available during development and excluded from
+      production output.
+    </aside>
+  )
+}
+
+<style>
+  .draft-banner {
+    background: color-mix(in srgb, var(--lt-color-warning), transparent 85%);
+    border: 1px solid
+      color-mix(in srgb, var(--lt-color-warning), transparent 45%);
+    border-radius: var(--lt-radius-2);
+    color: var(--lt-color-text);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-sm);
+    margin-block-end: var(--lt-space-5);
+    padding: var(--lt-space-3) var(--lt-space-4);
+  }
+</style>

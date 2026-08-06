@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageIntro from "@/components/PageIntro.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import { visibleInListings } from "@/lib/content";
+const concerts = (await getCollection("concerts")).filter((entry) =>
+  visibleInListings(entry.data),
+);
+---
+
+<BaseLayout title="Concerts" section="studio"
+  ><PageIntro
+    eyebrow="Music"
+    title="Concert archive"
+    description="Artist, date, venue, city, status, notes, favourite moments, photos, and related writing."
+  /><section class="container">
+    {
+      concerts.length ? (
+        concerts.map((entry) => <p>{entry.data.artist}</p>)
+      ) : (
+        <EmptyState
+          title="No public concert entries yet"
+          description="The archive schema exists, but no attended event is published until confirmed."
+        />
+      )
+    }
+  </section></BaseLayout
+>
