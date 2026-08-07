@@ -37,7 +37,18 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          cache-dependency-path: portfolio/pnpm-lock.yaml
+          cache-dependency-path: |
+            portfolio/pnpm-lock.yaml
+            luthier-design-language/pnpm-lock.yaml
+      - name: Install Luthier dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: luthier-design-language
+      - name: Build Luthier tokens
+        run: pnpm --filter @luthier/tokens build
+        working-directory: luthier-design-language
+      - name: Build Luthier themes
+        run: pnpm --filter @luthier/themes build
+        working-directory: luthier-design-language
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
         working-directory: portfolio
