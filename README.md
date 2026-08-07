@@ -100,7 +100,7 @@ Do not add stock photography. Place selected personal images under `public/image
 
 GitHub Actions deploys `dist/` to GitHub Pages on pushes to `master`, plus manual workflow dispatch. Because this is the `hdidwania.github.io` user-site repository, Astro uses `/` as the base path.
 
-The workflow checks out `hdidwania/luthier-design-language` next to this repo so local `file:` dependencies resolve in CI. If that repository is private and the default `GITHUB_TOKEN` cannot read it, add an appropriate checkout token secret.
+The workflow checks out `hdidwania/luthier-design-language` next to this repo so local `file:` dependencies resolve in CI. If that repository is private, add a repository secret named `LUTHIER_REPO_TOKEN` with read access to `hdidwania/luthier-design-language`.
 
 Manual GitHub Pages setting: set the Pages source to GitHub Actions. Do not use "Deploy from a branch"; that path runs GitHub's Jekyll builder against the Astro source tree.
 
