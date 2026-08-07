@@ -102,7 +102,7 @@ GitHub Actions deploys `dist/` to GitHub Pages on pushes to `master`, plus manua
 
 The workflow checks out `hdidwania/luthier-design-language` next to this repo so local `file:` dependencies resolve in CI. If that repository is private and the default `GITHUB_TOKEN` cannot read it, add an appropriate checkout token secret.
 
-Manual GitHub Pages setting: set the Pages source to GitHub Actions.
+Manual GitHub Pages setting: set the Pages source to GitHub Actions. Do not use "Deploy from a branch"; that path runs GitHub's Jekyll builder against the Astro source tree.
 
 ## Directory Structure
 
