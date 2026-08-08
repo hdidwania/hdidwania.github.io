@@ -1,109 +1,419 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PageIntro from "@/components/PageIntro.astro";
-import SectionHeader from "@/components/SectionHeader.astro";
-import ContentCard from "@/components/ContentCard.astro";
-import IndexRow from "@/components/IndexRow.astro";
-import Timeline from "@/components/Timeline.astro";
-import { careerTimeline } from "@/data/career";
-import { visibleInListings } from "@/lib/content";
+import workMarkdown from "../../../content/work.md?raw";
 
-const work = (await getCollection("work")).filter((entry) =>
-  visibleInListings(entry.data),
+type Block =
+  { type: "paragraph"; text: string } | { type: "list"; items: string[] };
+
+type Subsection = {
+  title: string;
+  blocks: Block[];
+};
+
+type Section = {
+  title: string;
+  blocks: Block[];
+  subsections: Subsection[];
+};
+
+const description =
+  "Work by Himansu Didwania across speech synthesis, multilingual AI, evaluation, selected systems, and career history.";
+
+function parseWorkMarkdown(markdown: string) {
+  const lines = markdown.trim().split(/\r?\n/);
+  let title = "";
+  const sections: Section[] = [];
+  let currentSection: Section | undefined;
+  let currentSubsection: Subsection | undefined;
+  let paragraph: string[] = [];
+  let list: string[] = [];
+
+  const activeBlocks = () =>
+    currentSubsection?.blocks ?? currentSection?.blocks;
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    activeBlocks()?.push({ type: "paragraph", text: paragraph.join(" ") });
+    paragraph = [];
+  };
+
+  const flushList = () => {
+    if (!list.length) return;
+    activeBlocks()?.push({ type: "list", items: list });
+    list = [];
+  };
+
+  for (const line of lines) {
+    if (line.startsWith("# ")) {
+      flushParagraph();
+      flushList();
+      title = line.replace(/^# /, "");
+      continue;
+    }
+
+    if (line.startsWith("## ")) {
+      flushParagraph();
+      flushList();
+      currentSection = {
+        title: line.replace(/^## /, ""),
+        blocks: [],
+        subsections: [],
+      };
+      sections.push(currentSection);
+      currentSubsection = undefined;
+      continue;
+    }
+
+    if (line.startsWith("### ")) {
+      flushParagraph();
+      flushList();
+      currentSubsection = {
+        title: line.replace(/^### /, ""),
+        blocks: [],
+      };
+      currentSection?.subsections.push(currentSubsection);
+      continue;
+    }
+
+    if (line.startsWith("- ")) {
+      flushParagraph();
+      list.push(line.replace(/^- /, ""));
+      continue;
+    }
+
+    if (!line.trim()) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+
+    flushList();
+    paragraph.push(line);
+  }
+
+  flushParagraph();
+  flushList();
+  return { title, sections };
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function renderInline(value: string) {
+  return escapeHtml(value)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+}
+
+const { title, sections } = parseWorkMarkdown(workMarkdown);
+const overview = sections.find((section) => section.title === "Overview");
+const areas = sections.find((section) => section.title === "Areas I work on");
+const selectedWork = sections.find(
+  (section) => section.title === "Selected work",
 );
-const cases = work.filter((entry) => entry.data.workType === "case-study");
-const researchThemes = [
-  "Multilingual speech generation",
-  "Expressive and conversational speech",
-  "Evaluation of generated speech",
-  "Speech for Indian languages",
-  "Efficient and on-device generation",
-  "Data systems for generative models",
-  "Research-to-production engineering",
-];
+const career = sections.find((section) => section.title === "Career");
 ---
 
 <BaseLayout
-  title="Work"
+  title="Work — Himansu Didwania"
+  rawTitle
   section="work"
-  description="Selected work, research, publications, talks, open source, and career timeline."
-  grid="subtle"
+  description={description}
+  canonicalPath="/work/"
+  grid="none"
 >
-  <PageIntro
-    eyebrow="Work"
-    title="Problems and themes I have spent years thinking about."
-    description="Speech systems, multilingual AI, evaluation, and research-to-production engineering."
-  />
-  <section class="container section">
-    <SectionHeader title="Selected work" />
+  <article class="work-page container" aria-labelledby="work-title">
+    <header class="work-page__header">
+      <p class="eyebrow">Speech · Systems · AI</p>
+      <h1 id="work-title">{title}</h1>
+    </header>
+
     {
-      cases
-        .slice(0, 5)
-        .map((entry) => (
-          <IndexRow
-            href={`/work/${entry.slug}/`}
-            title={entry.data.title}
-            description={entry.data.description}
-            tags={entry.data.tags}
-            meta="Case study"
-          />
-        ))
+      overview && (
+        <section class="work-section work-section--overview">
+          <h2>{overview.title}</h2>
+          <div class="work-copy">
+            {overview.blocks.map(
+              (block) =>
+                block.type === "paragraph" && (
+                  <p set:html={renderInline(block.text)} />
+                ),
+            )}
+          </div>
+        </section>
+      )
     }
-  </section>
-  <section class="container section">
-    <SectionHeader
-      title="Research themes"
-      description="Themes that connect the case studies, notes, and future writing."
-    />
-    <div class="theme-ledger">
-      {researchThemes.map((theme) => <a href="/work/research/">{theme}</a>)}
-    </div>
-  </section>
-  <section class="container section">
-    <SectionHeader title="Systems, leadership, and public shelves" />
-    <div class="grid three">
-      <ContentCard
-        href="/work/research/"
-        title="Research"
-        description="Research experience and future public notes."
-      />
-      <ContentCard
-        href="/work/publications/"
-        title="Publications"
-        description="A verified publications shelf for later."
-      />
-      <ContentCard
-        href="/work/talks/"
-        title="Talks"
-        description="A verified talks and appearances shelf for later."
-      />
-      <ContentCard
-        href="/work/open-source/"
-        title="Open source"
-        description="Public repositories and contributions after review."
-      />
-    </div>
-  </section>
-  <section class="container section">
-    <SectionHeader title="Career timeline" />
-    <Timeline items={careerTimeline} />
-  </section>
+
+    {
+      areas && (
+        <section class="work-section work-section--areas">
+          <h2>{areas.title}</h2>
+          <div class="area-list">
+            {areas.subsections.map((area) => (
+              <section class="area-item">
+                <h3>{area.title}</h3>
+                {area.blocks.map(
+                  (block) =>
+                    block.type === "paragraph" && (
+                      <p set:html={renderInline(block.text)} />
+                    ),
+                )}
+              </section>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      selectedWork && (
+        <section class="work-section work-section--selected">
+          <h2>{selectedWork.title}</h2>
+          <div class="selected-list">
+            {selectedWork.subsections.map((item) => (
+              <section class="selected-item">
+                <h3>{item.title}</h3>
+                {item.blocks.map((block) =>
+                  block.type === "paragraph" ? (
+                    <p set:html={renderInline(block.text)} />
+                  ) : (
+                    <ul class="release-list">
+                      {block.items.map((listItem) => (
+                        <li set:html={renderInline(listItem)} />
+                      ))}
+                    </ul>
+                  ),
+                )}
+              </section>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      career && (
+        <section class="work-section work-section--career">
+          <h2>{career.title}</h2>
+          <ol class="career-list">
+            {career.subsections.map((item) => (
+              <li>
+                <h3>{item.title}</h3>
+                {item.blocks.map(
+                  (block) =>
+                    block.type === "paragraph" && (
+                      <p set:html={renderInline(block.text)} />
+                    ),
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+  </article>
 </BaseLayout>
+
 <style>
-  .theme-ledger {
+  .work-page {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-inline-size: 900px;
+    padding-block-end: var(--lt-space-6);
+  }
+
+  .work-page__header {
+    display: grid;
+    gap: var(--lt-space-2);
+    margin-block-end: var(--lt-space-5);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0;
+    line-height: var(--lt-line-tight);
+    margin: 0;
+  }
+
+  h1 {
+    font-family: var(--lt-font-serif);
+    font-size: clamp(2.2rem, 5vw, 3.25rem);
+    font-weight: 500;
+  }
+
+  h2 {
+    border-block-start: var(--site-hairline);
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+    font-weight: 600;
+    padding-block-start: var(--lt-space-4);
+  }
+
+  h3 {
+    font-size: var(--lt-text-lg);
+    font-weight: 600;
+  }
+
+  p,
+  li {
+    color: var(--lt-color-text-muted);
+    line-height: 1.62;
+  }
+
+  p {
+    margin: 0;
+    max-inline-size: 72ch;
+  }
+
+  p + p {
+    margin-block-start: var(--lt-space-3);
+  }
+
+  strong {
+    color: var(--lt-color-text);
+    font-weight: 600;
+  }
+
+  .work-section {
+    display: grid;
+    gap: var(--lt-space-4);
+    padding-block: clamp(1.7rem, 4vw, 2.6rem);
+  }
+
+  .work-section + .work-section {
+    border-block-start: 0;
+  }
+
+  .work-section--overview {
+    padding-block-start: 0;
+  }
+
+  .work-copy {
+    display: grid;
     gap: var(--lt-space-3);
   }
-  .theme-ledger a {
-    border-block-start: var(--site-hairline);
-    padding-block-start: var(--lt-space-3);
-    text-decoration: none;
+
+  .area-list {
+    display: grid;
+    gap: 0;
   }
-  @media (max-width: 760px) {
-    .theme-ledger {
-      grid-template-columns: 1fr;
+
+  .area-item {
+    border-block-start: var(--site-hairline);
+    display: grid;
+    gap: var(--lt-space-2);
+    padding-block: var(--lt-space-4);
+  }
+
+  .area-item:first-child {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+
+  .area-item p {
+    max-inline-size: 58ch;
+  }
+
+  .selected-list {
+    display: grid;
+    gap: var(--lt-space-5);
+  }
+
+  .selected-item {
+    display: grid;
+    gap: var(--lt-space-2);
+  }
+
+  .selected-item + .selected-item {
+    border-block-start: var(--site-hairline);
+    padding-block-start: var(--lt-space-4);
+  }
+
+  .release-list {
+    border-inline-start: 1px solid var(--lt-color-border);
+    display: grid;
+    gap: var(--lt-space-2);
+    list-style: none;
+    margin: var(--lt-space-2) 0 0;
+    padding: 0 0 0 var(--lt-space-5);
+  }
+
+  .release-list li {
+    margin: 0;
+    position: relative;
+  }
+
+  .release-list li::before {
+    background: var(--lt-color-accent);
+    block-size: 0.42rem;
+    border-radius: 999px;
+    content: "";
+    inline-size: 0.42rem;
+    inset-block-start: 0.62em;
+    inset-inline-start: calc(-1 * var(--lt-space-5) - 0.23rem);
+    position: absolute;
+  }
+
+  .career-list {
+    border-inline-start: 1px solid var(--lt-color-border);
+    display: grid;
+    gap: var(--lt-space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 var(--lt-space-5);
+  }
+
+  .career-list li {
+    display: grid;
+    gap: var(--lt-space-2);
+    margin: 0;
+    position: relative;
+  }
+
+  .career-list li::before {
+    background: var(--lt-color-accent);
+    block-size: 0.48rem;
+    border-radius: 999px;
+    content: "";
+    inline-size: 0.48rem;
+    inset-block-start: 0.44em;
+    inset-inline-start: calc(-1 * var(--lt-space-5) - 0.26rem);
+    position: absolute;
+  }
+
+  .career-list p:first-of-type {
+    color: var(--lt-color-text);
+    font-family: var(--lt-font-mono);
+    font-size: var(--lt-text-sm);
+    line-height: 1.45;
+  }
+
+  @media (min-width: 780px) {
+    .area-item {
+      column-gap: var(--lt-space-6);
+      grid-template-columns: minmax(10rem, 0.36fr) minmax(0, 1fr);
+    }
+
+    .area-item h3 {
+      font-size: var(--lt-text-md);
+    }
+
+    .career-list {
+      margin-inline-start: 10rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .work-page {
+      inline-size: min(var(--site-prose), calc(100% - 2rem));
+    }
+
+    .work-section {
+      padding-block: var(--lt-space-6);
     }
   }
 </style>

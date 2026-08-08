@@ -4,6 +4,8 @@
 
 Professional case studies, research themes, publications, talks, open source, and career context. Work leads with problems and systems rather than employment history.
 
+The current public Work page is the compact overview in `content/work.md`. Keep deeper shelves and detail routes hidden until each has complete reviewed content.
+
 ## Projects
 
 Built or maintained things. Categories include product, experiment, infrastructure, creative, and archive.

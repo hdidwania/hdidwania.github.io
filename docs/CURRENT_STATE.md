@@ -6,7 +6,7 @@
 - Luthier token integration using public `@luthier/tokens` and `@luthier/themes` exports.
 - Light, dark, and system theme modes with pre-paint theme application and local persistence.
 - Accessible global theme select in the header.
-- Primary navigation exists for the future full site. In minimal launch mode it is reduced to About.
+- Primary navigation exists for the future full site. In minimal launch mode it is reduced to Work and About.
 - Restrained personal-archive visual baseline: narrower measures, smaller display type, ruled rows, plain metadata, contextual grid texture, and compact footer.
 - Canonical Studio routes replacing the old user-facing Life section.
 - Static compatibility pages for existing `/life/*` URLs.
@@ -23,13 +23,13 @@
 
 The visible public launch surface is intentionally small:
 
-- `/` and `/about/` are the promoted public pages.
-- Header navigation is reduced to a single About link.
+- `/`, `/work/`, and `/about/` are the promoted public pages.
+- Header navigation is reduced to Work and About.
 - Footer is reduced to exactly `Built with Astro and Luthier.`.
 - Contact links appear only once, below the homepage introduction: Email, GitHub, LinkedIn, and Twitter.
 - RSS is not linked and emits no items.
 - Search is not linked and redirects to `/` in production minimal output.
-- Sitemap generation only promotes the homepage and About.
+- Sitemap generation only promotes the homepage, Work, and About.
 - Unfinished routes redirect to `/` in production minimal output.
 - Redirect pages include canonical `/`, `noindex,nofollow`, static meta refresh, and a visible fallback homepage link.
 - Hidden routes are excluded from navigation, footer navigation, homepage links, sitemap, RSS, search, and archive discovery surfaces.
@@ -47,7 +47,7 @@ Exact public homepage content:
 
 Hidden from normal public discovery for this launch:
 
-- Work, Projects, Writing, Studio, Life, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Archive, Search, and RSS.
+- Projects, Writing, Studio, Life, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Archive, Search, and RSS.
 
 The long-term architecture remains in source for later phases.
 Writing is intended to integrate with Substack in the future, with the portfolio owning stable metadata, excerpts, curated indexes, and selected native notes.
@@ -75,9 +75,10 @@ Existing `/life/*` routes remain usable through static compatibility pages with 
 
 ## Unpublished Content
 
-- Work, project, writing, studio, library, collection, idea, music, and lab-note source content remains in the repository for later phases.
+- Project, writing, studio, library, collection, idea, music, and lab-note source content remains in the repository for later phases.
 - These routes are not part of the public minimal launch surface.
 - About content is sourced from `content/about.md` and rendered publicly at `/about/`.
+- Work content is sourced from `content/work.md` and rendered publicly at `/work/`.
 
 ## Draft-Only
 
@@ -97,7 +98,7 @@ Minimal launch mode disables public exposure of most feature-flagged routes and 
 ## Recommended Next Editing Order
 
 1. Read `docs/PORTFOLIO_ROADMAP.md`.
-2. Build the Work overview next, unless the roadmap backlog has been deliberately reprioritized.
+2. Build the first Work case study next, unless the roadmap backlog has been deliberately reprioritized.
 3. Confirm GitHub Pages uses the Actions workflow and load `https://hdidwania.github.io/` after deployment.
 4. Check light, dark, system, desktop, and mobile modes on production.
 5. Fill or hide each direct route before linking it publicly.

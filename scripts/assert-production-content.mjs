@@ -21,7 +21,6 @@ const forbidden = [
   "coming soon",
   "placeholder",
   "TODO",
-  "speech generation",
   "personal tools",
 ];
 
@@ -32,7 +31,6 @@ const approvedCopy = [
 ];
 
 const hiddenRoutes = [
-  "work/index.html",
   "projects/index.html",
   "writing/index.html",
   "studio/index.html",
@@ -139,9 +137,10 @@ const sitemap = readDist("sitemap-0.xml");
 if (
   !sitemap.includes("<loc>https://hdidwania.github.io/</loc>") ||
   !sitemap.includes("<loc>https://hdidwania.github.io/about/</loc>") ||
-  count(sitemap, "<url>") !== 2
+  !sitemap.includes("<loc>https://hdidwania.github.io/work/</loc>") ||
+  count(sitemap, "<url>") !== 3
 ) {
-  throw new Error("Sitemap must contain only the homepage and About");
+  throw new Error("Sitemap must contain only the homepage, Work, and About");
 }
 
 const rss = readDist("rss.xml");
@@ -161,4 +160,27 @@ if (!about.includes("<title>About — Himansu Didwania</title>")) {
 }
 if (!about.includes("<h1")) {
   throw new Error("About is missing the Markdown page title");
+}
+
+const work = readDist("work/index.html");
+if (work.includes('http-equiv="refresh" content="0; url=/"')) {
+  throw new Error("Work should not redirect during minimal launch");
+}
+if (work.includes('<meta name="robots" content="noindex,nofollow">')) {
+  throw new Error("Work should be indexable during minimal launch");
+}
+if (!work.includes("<title>Work — Himansu Didwania</title>")) {
+  throw new Error("Work is missing the expected metadata title");
+}
+for (const text of [
+  "Bulbul v4",
+  "Bulbul v3",
+  "Bulbul v2",
+  "Bulbul v1",
+  "Sarvam Dub",
+  "Earlier research",
+]) {
+  if (!work.includes(text)) {
+    throw new Error(`Work is missing frozen content: ${text}`);
+  }
 }

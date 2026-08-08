@@ -4,7 +4,7 @@
 
 The site is a public archive of work, ideas, craft, interests, experiments, and personal evolution. Professional work remains the spine, but not the only axis.
 
-- Work: case studies, research themes, public professional shelves.
+- Work: the public work overview in `content/work.md`, plus later case studies, research themes, and professional shelves.
 - Projects: built or maintained things.
 - Writing: authored notes and essays.
 - Studio: lived practice, craft, music, photography, spaces, systems.

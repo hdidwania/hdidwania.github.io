@@ -2,9 +2,9 @@
 
 ## Introduction
 
-I am a research engineer working on speech, specifically speech synthesis. I am interested in unlocking speech as a medium for human-computer interaction, and I believe it is going to be a major part of how we interact with AI. I like working across the stack — data, models, training, architectures, production engineering, and product thinking.
+I am a research engineer working on speech, specifically speech synthesis. I am interested in unlocking speech as a medium for human-computer interaction, and I believe it is going to be a major part of how we interact with AI. I enjoy working across the boundaries between research, engineering, and product.
 
-I like approaching problems from first principles and understanding them end to end. Research in isolation is rarely the goal for me; eventually, the things I work on need to become useful systems. I tend to think about research in terms of the systems it becomes part of, the downstream tasks it enables, and how people will actually use it.
+Research in isolation is rarely the goal for me; eventually, the things I work on need to become useful systems. I tend to think about research in terms of the systems it becomes part of, the downstream tasks it enables, and how people will actually use it.
 
 The problems that currently excite me are around using speech to enable creative control, expressive output, and generation that understands its context, across different use cases and domains. Increasingly, I also see speech as a medium for preserving and representing culture, emotion, and identity — things that are deeply human and shouldn't be flattened or reduced in the age of AI.
 
@@ -28,7 +28,7 @@ Sarvam was started in 2023 by people I had worked closely with during my time at
 
 I spent my first few months at Sarvam working across the stack — prototyping voice products, building backend systems for telephony, and exploring other pieces of the early product. Eventually, I moved into speech synthesis and began leading the TTS effort. What started small has since grown into a team building and shipping successive generations of our speech models and products.
 
-My work here has taken me across almost every layer involved in shipping a speech model: data, model architectures, training recipes, evaluation, production engineering, deployment, infrastructure, and product thinking. Increasingly, it has also meant thinking about how to build a team that can do all of those things well.
+My work here has taken me across most of what goes into shipping a speech model, from research and training to deployment and product thinking. Increasingly, it has also meant thinking about how to build a team that can do all of those things well.
 
 ## How I like to work
 

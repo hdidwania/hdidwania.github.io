@@ -55,7 +55,7 @@ export const siteFeatures = {
 
 export type FeatureKey = keyof typeof siteFeatures;
 
-export const minimalPublicPaths = ["/", "/about/"] as const;
+export const minimalPublicPaths = ["/", "/work/", "/about/"] as const;
 
 export function isMinimalPublicPath(path: string) {
   const normalizedPath = path.endsWith("/") ? path : `${path}/`;
