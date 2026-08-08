@@ -46,7 +46,6 @@ const hiddenRoutes = [
   "principles/index.html",
   "archive/index.html",
   "search/index.html",
-  "about/index.html",
   "work/multilingual-speech-systems/index.html",
   "projects/luthier/index.html",
   "writing/transformers-and-inductive-biases/index.html",
@@ -139,12 +138,27 @@ for (const route of hiddenRoutes) {
 const sitemap = readDist("sitemap-0.xml");
 if (
   !sitemap.includes("<loc>https://hdidwania.github.io/</loc>") ||
-  count(sitemap, "<url>") !== 1
+  !sitemap.includes("<loc>https://hdidwania.github.io/about/</loc>") ||
+  count(sitemap, "<url>") !== 2
 ) {
-  throw new Error("Sitemap must contain only the homepage");
+  throw new Error("Sitemap must contain only the homepage and About");
 }
 
 const rss = readDist("rss.xml");
 if (rss.includes("<item>")) {
   throw new Error("RSS should not expose entries during minimal launch");
+}
+
+const about = readDist("about/index.html");
+if (about.includes('http-equiv="refresh" content="0; url=/"')) {
+  throw new Error("About should not redirect during minimal launch");
+}
+if (about.includes('<meta name="robots" content="noindex,nofollow">')) {
+  throw new Error("About should be indexable during minimal launch");
+}
+if (!about.includes("<title>About — Himansu Didwania</title>")) {
+  throw new Error("About is missing the expected metadata title");
+}
+if (!about.includes("<h1")) {
+  throw new Error("About is missing the Markdown page title");
 }

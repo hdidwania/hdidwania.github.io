@@ -1,26 +1,48 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PageIntro from "@/components/PageIntro.astro";
-import Timeline from "@/components/Timeline.astro";
-import { careerTimeline } from "@/data/career";
+import { Content } from "../../content/about.md";
+
+const description =
+  "About Himansu Didwania — a research engineer working on speech synthesis, multilingual AI, and research-to-production systems.";
 ---
 
-<BaseLayout title="About" section="about"
-  ><PageIntro
-    eyebrow="About"
-    title="A technical life with other rooms."
-    description="I am Himansu Didwania, a Founding Engineer at Sarvam AI working on speech generation, multilingual AI, TTS research, research-to-production systems, and technical leadership."
-  /><section class="prose-container prose">
-    <p>
-      Hello, I'm Himansu Didwania: a speech and AI researcher/engineer, builder
-      of personal tools and agents, metal and rock listener, concert-goer,
-      beginner/intermediate guitarist, fantasy and Cosmere reader, photographer,
-      Chelsea supporter, and creator of Luthier.
-    </p><p>
-      This site is meant to keep serious technical work as the spine while
-      leaving enough space for the rest of the person.
-    </p>
-  </section><section class="container section">
-    <Timeline items={careerTimeline} />
-  </section></BaseLayout
+<BaseLayout
+  title="About — Himansu Didwania"
+  rawTitle
+  description={description}
+  canonicalPath="/about/"
+  section="about"
+  grid="none"
 >
+  <article class="about-page prose-container prose">
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding-block-end: var(--lt-space-6);
+  }
+
+  .about-page :global(h1) {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    margin-block-start: 0;
+  }
+
+  .about-page :global(h2) {
+    border-block-start: var(--site-hairline);
+    font-size: var(--lt-text-xl);
+    font-weight: 600;
+    margin-block-start: 2.4em;
+    padding-block-start: 1.2em;
+  }
+
+  .about-page :global(h1 + h2) {
+    margin-block-start: 1.8em;
+  }
+
+  .about-page :global(p) {
+    hyphens: auto;
+  }
+</style>

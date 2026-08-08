@@ -3,7 +3,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import ThemeScript from "@/components/ThemeScript.astro";
 import { siteConfig } from "@/config/site";
-import { siteFeatures } from "@/config/features";
+import { isMinimalPublicPath, siteFeatures } from "@/config/features";
 import "@/styles/global.css";
 import "@/styles/prose.css";
 
@@ -13,20 +13,24 @@ const {
   section = "",
   canonicalPath = Astro.url.pathname,
   grid = "none",
+  rawTitle = false,
 } = Astro.props;
 
 const pageTitle =
-  title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+  rawTitle || title === siteConfig.name
+    ? title
+    : `${title} · ${siteConfig.name}`;
+const isMinimalPublicRoute = isMinimalPublicPath(canonicalPath);
 const isMinimalLaunchRedirect =
   siteFeatures.minimalLaunch &&
   import.meta.env.PROD &&
-  canonicalPath !== "/" &&
+  !isMinimalPublicRoute &&
   canonicalPath !== "/404.html";
 const canonical = new URL(
   isMinimalLaunchRedirect ? "/" : canonicalPath,
   siteConfig.siteUrl,
 ).toString();
-const noindex = siteFeatures.minimalLaunch && canonicalPath !== "/";
+const noindex = siteFeatures.minimalLaunch && !isMinimalPublicRoute;
 const headTitle = isMinimalLaunchRedirect ? siteConfig.name : pageTitle;
 const headDescription = isMinimalLaunchRedirect
   ? siteConfig.description

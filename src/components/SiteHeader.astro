@@ -1,11 +1,17 @@
 ---
 import { siteConfig } from "@/config/site";
-import { featureEnabled, siteFeatures } from "@/config/features";
+import {
+  featureEnabled,
+  isMinimalPublicPath,
+  siteFeatures,
+} from "@/config/features";
 import ThemeControl from "@/components/ThemeControl.astro";
 
 const { section = "" } = Astro.props;
 const nav = siteFeatures.minimalLaunch
-  ? []
+  ? siteConfig.nav.filter(
+      (item) => item.href !== "/" && isMinimalPublicPath(item.href),
+    )
   : siteConfig.nav.filter((item) => featureEnabled(item.feature));
 ---
 

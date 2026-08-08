@@ -16,15 +16,15 @@ This is the canonical next-steps document for the portfolio. Use it when returni
 - Production URL: `https://hdidwania.github.io/`.
 - Deployment branch: `master`.
 - Hosting provider: GitHub Pages through GitHub Actions.
-- Current public routes: `/` is the only intended public launch surface. Utility output includes sitemap and RSS files, but they do not promote hidden content.
+- Current public routes: `/` and `/about/` are the intended public launch surface. Utility output includes sitemap and RSS files, but they do not promote hidden content beyond those pages.
 - Current launch mode: `siteFeatures.minimalLaunch` is `true`.
 - Current visible homepage subtitle: `Speech · Systems · AI`.
 - Current visible introduction: `I’m Himansu Didwania, a Founding Engineer at Sarvam AI. I work on speech synthesis, multilingual AI, and the path from research systems to production.`
 - Current visible outside-work copy: `Outside work, I spend time with heavy music, fantasy, photography, and guitar.`
 - Visible social links: Email, GitHub, LinkedIn, Twitter.
 - Theme support: light, dark, and system modes with persisted preference.
-- Hidden route behavior: in production minimal launch output, non-home pages redirect to `/` with canonical `/`, `noindex,nofollow`, static meta refresh, and a visible fallback homepage link.
-- Deliberately not public: Work, Projects, Writing, Studio, Life, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Archive, Search, About, and all detail routes beneath them.
+- Hidden route behavior: in production minimal launch output, routes outside `/` and `/about/` redirect to `/` with canonical `/`, `noindex,nofollow`, static meta refresh, and a visible fallback homepage link.
+- Deliberately not public: Work, Projects, Writing, Studio, Life, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Archive, Search, and all detail routes beneath them.
 
 The current public site is an intentionally minimal personal homepage, not an unfinished portfolio.
 
@@ -84,6 +84,8 @@ If yes:
 - Metadata and social links.
 
 ### Phase 1 - About
+
+Status: complete.
 
 Goal:
 
@@ -223,7 +225,7 @@ Only enable when real content exists:
 
 | Item                           | Section          | Status | Priority | Required material                                     | Public-safety review | Image needed | Ready to publish |
 | ------------------------------ | ---------------- | ------ | -------- | ----------------------------------------------------- | -------------------- | ------------ | ---------------- |
-| About page                     | About            | idea   | high     | Career facts, identity framing, personal throughline  | yes                  | optional     | no               |
+| About page                     | About            | done   | high     | Career facts, identity framing, personal throughline  | yes                  | optional     | yes              |
 | Work overview                  | Work             | idea   | high     | Work themes and compact career context                | yes                  | no           | no               |
 | Career timeline                | Work/About       | idea   | high     | Dates and public role transitions                     | yes                  | no           | no               |
 | Multilingual speech case study | Work             | idea   | high     | Public-safe scope, role, lessons, shareable outcome   | yes                  | optional     | no               |

@@ -55,6 +55,13 @@ export const siteFeatures = {
 
 export type FeatureKey = keyof typeof siteFeatures;
 
+export const minimalPublicPaths = ["/", "/about/"] as const;
+
+export function isMinimalPublicPath(path: string) {
+  const normalizedPath = path.endsWith("/") ? path : `${path}/`;
+  return minimalPublicPaths.some((publicPath) => publicPath === normalizedPath);
+}
+
 export function featureEnabled(feature?: FeatureKey) {
   if (siteFeatures.minimalLaunch && feature && feature !== "themeSwitcher")
     return false;

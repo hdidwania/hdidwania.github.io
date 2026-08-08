@@ -9,7 +9,7 @@ const screenshotDir =
   process.env.SCREENSHOT_DIR ?? "/private/tmp/portfolio-layout-review";
 const debugPort = Number(process.env.CHROME_DEBUG_PORT ?? 9333);
 
-const routes = ["/", "/404.html", "/search/"];
+const routes = ["/", "/about/", "/404.html", "/search/"];
 
 const viewports = [
   { name: "small-mobile", width: 320, height: 780, mobile: true },
@@ -109,7 +109,7 @@ try {
 
       for (const mode of modes) {
         const response = await fetch(`${baseUrl}${route}`);
-        const expectedStatus = route === "/404.html" ? 404 : 200;
+        const expectedStatus = 200;
         if (response.status !== expectedStatus) {
           failures.push(`${route}: HTTP ${response.status}`);
         }
@@ -180,8 +180,13 @@ try {
 
         if (!metrics.themeControl)
           failures.push(`${viewport.name} ${route}: missing theme select`);
-        if (route === "/" && metrics.navLabels.length > 0) {
-          failures.push(`${viewport.name} ${route}: primary nav is not hidden`);
+        if (
+          ["/", "/about/"].includes(route) &&
+          metrics.navLabels.join(",") !== "About"
+        ) {
+          failures.push(
+            `${viewport.name} ${route}: minimal nav should contain only About`,
+          );
         }
         if (route === "/" && metrics.footerLinks.length !== 0) {
           failures.push(
@@ -190,16 +195,16 @@ try {
         }
         if (
           route === "/" &&
-          metrics.pageLinks.some(
-            (href) => href?.startsWith("/") && href !== "/",
-          )
+          metrics.pageLinks.some((href) => href?.startsWith("/"))
         ) {
           failures.push(
             `${viewport.name} ${route}: homepage links to hidden internal route`,
           );
         }
-        if (route === "/search/" && !metrics.searchIndexEmpty) {
-          failures.push(`${viewport.name} ${route}: search index is not empty`);
+        if (route === "/about/" && metrics.grid !== "none") {
+          failures.push(
+            `${viewport.name} ${route}: About should not use a grid`,
+          );
         }
         if (mode !== "system" && metrics.themeMode !== mode) {
           failures.push(

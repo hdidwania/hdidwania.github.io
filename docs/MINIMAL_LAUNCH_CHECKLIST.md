@@ -20,7 +20,7 @@
 - [x] System mode reviewed
 - [x] Desktop reviewed
 - [x] Mobile reviewed
-- [x] Header compact
+- [x] Header compact with About-only navigation
 - [x] Theme control unobtrusive
 - [x] Footer compact
 - [x] No oversized blank space
@@ -46,10 +46,11 @@ Notes:
 - GitHub returned HTTP 200.
 - LinkedIn returned HTTP 999 to `HEAD`, which is LinkedIn's normal automated-request blocking behavior; the visible href matches the verified site configuration.
 - Minimal-launch production output redirects unfinished routes to `/`, including nested detail routes.
-- The production sitemap contains only `https://hdidwania.github.io/`.
+- The production sitemap contains only `https://hdidwania.github.io/` and `https://hdidwania.github.io/about/`.
 - RSS and search data contain no hidden entries.
 - Footer output is exactly `Built with Astro and Luthier.`.
 - Contact links appear once below the homepage introduction.
+- About is public, indexable, rendered from `content/about.md`, and not included in RSS/search indexes.
 
 ## Deployment
 
