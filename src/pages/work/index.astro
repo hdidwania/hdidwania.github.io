@@ -120,7 +120,7 @@ const career = sections.find((section) => section.title === "Career");
 ---
 
 <BaseLayout
-  title="Work — Himansu Didwania"
+  title="Work - Himansu Didwania"
   rawTitle
   section="work"
   description={description}
@@ -205,9 +205,16 @@ const career = sections.find((section) => section.title === "Career");
               <li>
                 <h3>{item.title}</h3>
                 {item.blocks.map(
-                  (block) =>
+                  (block, index) =>
                     block.type === "paragraph" && (
-                      <p set:html={renderInline(block.text)} />
+                      <p
+                        class:list={[
+                          item.blocks.length > 1 && index === 0
+                            ? "career-meta"
+                            : "career-description",
+                        ]}
+                        set:html={renderInline(block.text)}
+                      />
                     ),
                 )}
               </li>
@@ -385,11 +392,15 @@ const career = sections.find((section) => section.title === "Career");
     position: absolute;
   }
 
-  .career-list p:first-of-type {
+  .career-meta {
     color: var(--lt-color-text);
     font-family: var(--lt-font-mono);
     font-size: var(--lt-text-sm);
     line-height: 1.45;
+  }
+
+  .career-description {
+    margin-block-start: var(--lt-space-3);
   }
 
   @media (min-width: 780px) {

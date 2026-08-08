@@ -1,9 +1,11 @@
 # Launch Checklist
 
+Status: Historical planning document - see `docs/CURRENT_STATE.md` for the current implementation and `docs/MINIMAL_LAUNCH_CHECKLIST.md` for the Phase 1 launch checks.
+
 ## Required for Day 1
 
 - Review homepage, About, Work, Projects, Writing, Studio, and Contact.
-- Keep Day 1 primary navigation limited to Home, Work, Projects, Writing, Studio, and About unless another section has real content.
+- Original Day 1 navigation target was Home, Work, Projects, Writing, Studio, and About unless another section had real content; final minimal launch navigation is Work and About.
 - Decide which feature flags remain enabled.
 - Verify dark, light, and system theme behavior.
 - Confirm email address and current role wording.

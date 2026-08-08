@@ -155,7 +155,7 @@ if (about.includes('http-equiv="refresh" content="0; url=/"')) {
 if (about.includes('<meta name="robots" content="noindex,nofollow">')) {
   throw new Error("About should be indexable during minimal launch");
 }
-if (!about.includes("<title>About — Himansu Didwania</title>")) {
+if (!about.includes("<title>About - Himansu Didwania</title>")) {
   throw new Error("About is missing the expected metadata title");
 }
 if (!about.includes("<h1")) {
@@ -169,7 +169,7 @@ if (work.includes('http-equiv="refresh" content="0; url=/"')) {
 if (work.includes('<meta name="robots" content="noindex,nofollow">')) {
   throw new Error("Work should be indexable during minimal launch");
 }
-if (!work.includes("<title>Work — Himansu Didwania</title>")) {
+if (!work.includes("<title>Work - Himansu Didwania</title>")) {
   throw new Error("Work is missing the expected metadata title");
 }
 for (const text of [

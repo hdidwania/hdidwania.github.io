@@ -1,9 +1,11 @@
 # Route Inventory
 
+Status: Historical planning document - see `docs/CURRENT_STATE.md` for the current public surface. Many source routes listed here remain intentionally hidden during minimal launch.
+
 | Route                       | Purpose                         | Feature           | Source                   | Launch-ready             |
 | --------------------------- | ------------------------------- | ----------------- | ------------------------ | ------------------------ |
-| `/`                         | Public archive homepage         | core              | collections/config       | Needs copy review        |
-| `/work/`                    | Work overview                   | `work`            | work collection          | Structural               |
+| `/`                         | Minimal public homepage         | core              | static/config            | Public                   |
+| `/work/`                    | Work overview                   | `work`            | `content/work.md`        | Public                   |
 | `/work/[slug]/`             | Case studies                    | `work`            | work collection          | Placeholder shells       |
 | `/work/research/`           | Research shelf                  | `research`        | static                   | Placeholder              |
 | `/work/publications/`       | Publications shelf              | `publications`    | static                   | Empty                    |
@@ -52,7 +54,7 @@
 | `/now/`                     | Now page                        | `now`             | now collection           | Needs updates            |
 | `/uses/`                    | Uses                            | `uses`            | static                   | Placeholder              |
 | `/principles/`              | Principles                      | `principles`      | data                     | Placeholder              |
-| `/about/`                   | About                           | core              | static/data              | Needs copy review        |
+| `/about/`                   | About                           | core              | `content/about.md`       | Public                   |
 | `/contact/`                 | Contact                         | `contact`         | config                   | Yes                      |
 | `/archive/`                 | Unified archive                 | `archive`         | collections              | Yes                      |
 | `/search/`                  | Static search                   | `search`          | collections              | Yes                      |

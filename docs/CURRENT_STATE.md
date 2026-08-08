@@ -1,108 +1,95 @@
 # Current State
 
-## Implemented
+This is the canonical current-state snapshot for the portfolio.
 
-- Astro static site with TypeScript, Markdown content collections, RSS, sitemap, and GitHub Pages deployment.
-- Luthier token integration using public `@luthier/tokens` and `@luthier/themes` exports.
-- Light, dark, and system theme modes with pre-paint theme application and local persistence.
-- Accessible global theme select in the header.
-- Primary navigation exists for the future full site. In minimal launch mode it is reduced to Work and About.
-- Restrained personal-archive visual baseline: narrower measures, smaller display type, ruled rows, plain metadata, contextual grid texture, and compact footer.
-- Canonical Studio routes replacing the old user-facing Life section.
-- Static compatibility pages for existing `/life/*` URLs.
-- Content collections for Work, Projects, Writing, Concerts, Books, Photography, Now, Papers, Articles, Library Talks, Learning Paths, Bookmarks, Collections, Ideas, Timeline, Albums, Artists, and Listening.
-- Lab Notes as a writing type.
-- Project categories through `projectType`.
-- Search and Archive expanded across the public archive.
-- Development-only design review route at `/dev/design-review/`.
-- Production guard that rejects draft/review markers in built output.
-- Minimal launch mode is enabled through `siteFeatures.minimalLaunch`.
-- `docs/PORTFOLIO_ROADMAP.md` is the canonical next-steps document for future content and feature work.
+## Phase
 
-## Minimal Launch Mode
+Phase 1 - Minimal public portfolio
 
-The visible public launch surface is intentionally small:
+Status: Complete and deployed
 
-- `/`, `/work/`, and `/about/` are the promoted public pages.
-- Header navigation is reduced to Work and About.
-- Footer is reduced to exactly `Built with Astro and Luthier.`.
-- Contact links appear only once, below the homepage introduction: Email, GitHub, LinkedIn, and Twitter.
-- RSS is not linked and emits no items.
-- Search is not linked and redirects to `/` in production minimal output.
-- Sitemap generation only promotes the homepage, Work, and About.
-- Unfinished routes redirect to `/` in production minimal output.
-- Redirect pages include canonical `/`, `noindex,nofollow`, static meta refresh, and a visible fallback homepage link.
-- Hidden routes are excluded from navigation, footer navigation, homepage links, sitemap, RSS, search, and archive discovery surfaces.
+## Public Surface
+
+The current public routes are defined by `minimalPublicPaths` in `src/config/features.ts` and promoted by the sitemap filter in `astro.config.mjs`:
+
+- `/`
+- `/about/`
+- `/work/`
+
+`siteFeatures.minimalLaunch` is `true`. In production minimal launch output, unfinished routes redirect to `/`, canonicalize to `/`, and are marked `noindex,nofollow`.
+
+## Frozen Content
+
+- `content/about.md` is frozen v1.
+- `content/work.md` is frozen v1.
+
+Future work should not casually rewrite these pages. They can be revised later when there is a concrete editorial reason, but new dimensions of the site should come before reopening Phase 1 copy.
+
+## Hidden Architecture
+
+The repository intentionally keeps broad architecture in source while hiding it from the public launch surface:
+
+- Projects
+- Writing
+- Studio
+- legacy Life compatibility routes
+- Library
+- Collections
+- Ideas
+- Timeline
+- Now
+- Uses
+- Principles
+- Contact
+- Colophon
+- Archive
+- Search
+- RSS
+- Work shelves and case-study detail routes
+- Studio music, photography, places, fitness, spaces, objects, and systems subsections
+- Library shelves for books, papers, articles, talks, learning paths, and bookmarks
+
+These sections are excluded from normal public discovery through navigation, footer navigation, homepage links, sitemap, RSS, search, and archive surfaces during minimal launch.
+
+## Design State
+
+- Restrained personal archive.
+- Editorial rather than product-like.
+- Light, dark, and system theme modes.
+- Warm paper and ink light mode.
+- Charcoal, brass, and studio-like dark mode.
+- Compact text-first navigation with Work and About exposed.
+- Compact footer reading exactly `Built with Astro and Luthier.`.
+- Reduced display typography.
+- Limited grid usage, with document pages using `grid="none"`.
+- Limited cards; ruled rows, prose, metadata, and hierarchy are preferred.
+- Document-first layouts for About and Work.
+
+## Deployment
+
+- GitHub Pages URL: `https://hdidwania.github.io/`.
+- Repository: `https://github.com/hdidwania/hdidwania.github.io`.
 - Deployment branch: `master`.
-- Production URL: `https://hdidwania.github.io/`.
+- Workflow: `.github/workflows/deploy.yml`, named `Deploy to GitHub Pages`.
+- Trigger: pushes to `master` and manual `workflow_dispatch`.
+- Hosting: GitHub Pages through Actions.
+- Custom domain: none documented; current URL is the GitHub Pages user-site domain.
+- Cost/dependencies: no hosting cost documented. CI checks out `hdidwania/luthier-design-language`, builds `@luthier/tokens` and `@luthier/themes`, then builds this Astro site. If that Luthier repository is private, CI requires `LUTHIER_REPO_TOKEN`.
 
-The minimal homepage is prepared for live deployment from repository and workflow evidence. Do not treat this document as proof that the production deployment has completed; verify GitHub Actions and the live URL after pushing.
+## Known Limitations And Future Concerns
 
-Exact public homepage content:
+- No personal imagery is public yet.
+- Work links may need maintenance as public release links change.
+- About may eventually be shortened after real usage, especially the journey section.
+- Hidden sections remain broad architectural shells until real content earns public exposure.
+- No Substack integration yet.
+- No custom domain yet.
+- No analytics are configured.
+- Search and archive exist in source but are not public during minimal launch.
 
-- Name: Himansu Didwania.
-- Current work: Founding Engineer at Sarvam AI working on speech synthesis, multilingual AI, and the path from research systems to production.
-- Outside work: heavy music, fantasy, photography, and guitar.
-- Links: Email, GitHub, LinkedIn, Twitter from site configuration.
+## Canonical References
 
-Hidden from normal public discovery for this launch:
-
-- Projects, Writing, Studio, Life, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Archive, Search, and RSS.
-
-The long-term architecture remains in source for later phases.
-Writing is intended to integrate with Substack in the future, with the portfolio owning stable metadata, excerpts, curated indexes, and selected native notes.
-
-## Canonical Routes Added
-
-- `/studio/` and Studio subsections.
-- `/library/` and Library subsections.
-- `/collections/` and `/collections/[slug]/`.
-- `/ideas/` and `/ideas/[slug]/`.
-- `/timeline/`.
-- `/writing/lab-notes/`.
-
-## Compatibility Routes
-
-Existing `/life/*` routes remain usable through static compatibility pages with canonical links, meta refresh, and visible fallback links when minimal launch mode is disabled. In production minimal launch output, they redirect to `/`.
-
-## Real Content
-
-- Legacy musings migrated from the old HTML site.
-- Legacy profile facts, links, and `ml-from-scratch` project reference.
-- Current Sarvam AI role from the brief.
-- Verified public links for GitHub and LinkedIn.
-- Timeline events for the site rebuild, legacy musings, and current Sarvam chapter.
-
-## Unpublished Content
-
-- Project, writing, studio, library, collection, idea, music, and lab-note source content remains in the repository for later phases.
-- These routes are not part of the public minimal launch surface.
-- About content is sourced from `content/about.md` and rendered publicly at `/about/`.
-- Work content is sourced from `content/work.md` and rendered publicly at `/work/`.
-
-## Draft-Only
-
-Draft entries exist for lab notes, ideas, collections, library shelves, music entries, concerts, and reading placeholders. They do not build in production.
-
-## Disabled
-
-Minimal launch mode disables public exposure of most feature-flagged routes and modules by default.
-
-## Known Limitations
-
-- Search is lightweight client-side filtering.
-- There is no automated contrast test yet.
-- The design review route is generated only in development, but it is not a full Storybook.
-- The Open Graph image is a simple Luthier-style social image at `/images/og-luthier.svg`.
-
-## Recommended Next Editing Order
-
-1. Read `docs/PORTFOLIO_ROADMAP.md`.
-2. Build the first Work case study next, unless the roadmap backlog has been deliberately reprioritized.
-3. Confirm GitHub Pages uses the Actions workflow and load `https://hdidwania.github.io/` after deployment.
-4. Check light, dark, system, desktop, and mobile modes on production.
-5. Fill or hide each direct route before linking it publicly.
-
-## Luthier Proposals
-
-Tracked in `docs/luthier-future-notes.md`.
+- Current state: `docs/CURRENT_STATE.md`.
+- Future work: `docs/PORTFOLIO_ROADMAP.md`.
+- Phase 1 checkpoint: `docs/PHASE_1_COMPLETE.md`.
+- Luthier feedback: `docs/luthier-future-notes.md`.

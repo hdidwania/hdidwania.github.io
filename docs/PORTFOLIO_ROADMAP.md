@@ -1,41 +1,41 @@
 # Portfolio Roadmap
 
-This is the canonical next-steps document for the portfolio. Use it when returning to the project after the minimal launch.
+This is the canonical future-work document for the portfolio. Use it when returning to the project after Phase 1.
 
-## When I return to this project
+## When I Return To This Project
 
-1. Read `docs/PORTFOLIO_ROADMAP.md`.
-2. Check the next unfinished high-priority item.
+1. Read `docs/CURRENT_STATE.md`.
+2. Read this roadmap.
 3. Do not expand architecture.
 4. Build one complete content slice.
 5. Keep unfinished routes hidden.
 6. Update this document after publishing.
 
-## 1. Current Public State
+## Current Public State
 
 - Production URL: `https://hdidwania.github.io/`.
 - Deployment branch: `master`.
 - Hosting provider: GitHub Pages through GitHub Actions.
-- Current public routes: `/`, `/work/`, and `/about/` are the intended public launch surface. Utility output includes sitemap and RSS files, but they do not promote hidden content beyond those pages.
+- Current public routes: `/`, `/about/`, and `/work/`.
 - Current launch mode: `siteFeatures.minimalLaunch` is `true`.
 - Current visible homepage subtitle: `Speech · Systems · AI`.
 - Current visible introduction: `I’m Himansu Didwania, a Founding Engineer at Sarvam AI. I work on speech synthesis, multilingual AI, and the path from research systems to production.`
 - Current visible outside-work copy: `Outside work, I spend time with heavy music, fantasy, photography, and guitar.`
 - Visible social links: Email, GitHub, LinkedIn, Twitter.
 - Theme support: light, dark, and system modes with persisted preference.
-- Hidden route behavior: in production minimal launch output, routes outside `/`, `/work/`, and `/about/` redirect to `/` with canonical `/`, `noindex,nofollow`, static meta refresh, and a visible fallback homepage link.
-- Deliberately not public: Projects, Writing, Studio, Life, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Archive, Search, and all detail routes beneath them.
+- Hidden route behavior: in production minimal launch output, routes outside `/`, `/about/`, and `/work/` redirect to `/` with canonical `/`, `noindex,nofollow`, static meta refresh, and a visible fallback homepage link.
+- Deliberately not public: Projects, Writing, Studio, Life compatibility pages, Library, Collections, Ideas, Timeline, Now, Uses, Principles, Contact, Colophon, Archive, Search, RSS, and detail routes beneath hidden sections.
 
-The current public site is an intentionally minimal personal homepage, not an unfinished portfolio.
+The current public site is an intentionally minimal public portfolio, not an unfinished archive.
 
-## 2. Design Direction
+## Design Direction
 
-> A restrained personal archive with editorial typography and Luthier material character. It should feel like one person’s evolving corner of the web—not a product launch, agency portfolio, premium publication, or polished design-system showcase. Content should lead; design should provide atmosphere and structure without demanding attention.
+> A restrained personal archive with editorial typography and Luthier material character. It should feel like one person's evolving corner of the web, not a product launch, agency portfolio, premium publication, or polished design-system showcase. Content should lead; design should provide atmosphere and structure without demanding attention.
 
 - Restrained rather than maximal.
 - Personal rather than corporate.
 - Slightly rough through honesty and directness, not decorative grunge.
-- Light and dark modes.
+- Light and dark modes as material siblings.
 - Warm paper-like light theme.
 - Charcoal studio-like dark theme.
 - Limited card usage.
@@ -48,16 +48,9 @@ Practical test:
 
 > Could this page be mistaken for the launch page of an expensive design product?
 
-If yes:
+If yes, reduce typography, remove a card or button, reduce spacing, simplify copy, and make it feel more like a document.
 
-- Reduce typography.
-- Remove a card.
-- Remove a button.
-- Reduce spacing.
-- Simplify copy.
-- Make it feel more like a document.
-
-## 3. Content Principles
+## Content Principles
 
 - Use only accurate, public-safe information.
 - Do not publish confidential Sarvam information.
@@ -70,146 +63,94 @@ If yes:
 - Avoid overly profound or performative language.
 - Write in a direct, personal voice.
 - Review every visible sentence manually before publishing.
+- Do not enable a section because the architecture exists. Enable it when at least one complete piece of real content makes the section useful on its own.
 
-## 4. Recommended Build Order
+## Phase 1 - Complete
 
-### Phase 0 - Complete
+Phase 1 shipped the minimal public portfolio:
 
 - Minimal homepage.
-- Contact links.
+- About page from `content/about.md`.
+- Work page from `content/work.md`.
 - Light, dark, and system themes.
-- GitHub Pages deployment workflow.
-- Hidden unfinished routes.
-- Minimal footer.
-- Metadata and social links.
+- GitHub Pages deployment.
+- Hidden unfinished routes under minimal launch mode.
+- Metadata, navigation, sitemap, RSS, search, and production guards appropriate to the current public site.
+- Compact header exposing Work and About.
+- Compact footer.
 
-### Phase 1 - About
+`content/about.md` and `content/work.md` are frozen v1. Do not casually rewrite them while adding future sections.
 
-Status: complete.
+## Phase 2 - Breadth / Personality
 
-Goal:
+Recommended order:
 
-- Add a concise About page.
-- Explain professional path and broader identity.
-- Keep it personal, not resume-like.
+1. Luthier project page.
+2. Studio foundation.
+3. First curated photographs.
+4. First Substack essay.
+5. Writing index connected to Substack.
 
-Required content:
+### Luthier Project Page
 
-- Current role.
-- Sarvam chapter.
-- AI4Bharat.
-- Skit.ai.
-- Dreamscale AI.
-- Earlier research experience.
-- Music, fantasy, photography, and guitar.
-- What connects these interests.
+Make Luthier the first public Project.
 
-Launch criteria:
+Questions to answer:
 
-- Fully written.
-- Factually reviewed.
-- No placeholder sections.
-- Mobile and both themes reviewed.
+- Why does Luthier exist?
+- Why the name?
+- What problem was it trying to solve?
+- What principles guide it?
+- What does the implementation contain?
+- How did building this portfolio change Luthier?
+- What assumptions failed when theory met a real project?
+- What comes next?
 
-### Phase 2 - Work Overview
+The page itself should demonstrate Luthier without becoming a Luthier advertisement.
 
-Status: complete.
+### Studio Foundation
 
-Goal:
+Start with Music and Reading.
 
-- Explain the problems and themes I work on.
+Music can include a short introduction, current listening, selected favorite artists or albums, concerts, and guitar. Do not build a music database before there is meaningful content.
 
-Initial scope:
+Reading can start with currently reading, recently read, and books or series worth returning to. Reading notes can become content later if they become a real practice.
 
-- Speech synthesis.
-- Multilingual AI.
-- Expressive and conversational speech.
-- Evaluation.
-- Research-to-production systems.
-- Compact career timeline.
+### First Curated Photographs
 
-Do not require a detailed case study in this phase.
+Add photographs gradually. Start by selecting real images before designing a large gallery.
 
-### Phase 3 - First Case Study
+Possible first set:
 
-Choose one:
+- 2-3 concert photographs.
+- 1-2 travel or street photographs.
+- 1 object, room, or environmental photograph.
+- Optional portrait.
 
-- Multilingual speech systems.
-- Expressive and conversational TTS.
-- On-device speech.
-- Research-to-production engineering.
+### First Substack Essay
 
-Required structure:
+Publish one real essay before exposing Writing. Keep the first integration manual and stable.
 
-- Context.
-- Problem.
-- Why it was difficult.
-- My role.
-- Public-safe approach.
-- Outcome that can be shared.
-- Lessons.
-- Open questions.
+### Writing Index Connected To Substack
 
-Require a confidentiality review before publishing.
+Add a Writing page only after at least one real external or native entry exists. Use a native Luthier-styled list rather than Substack embed cards.
 
-### Phase 4 - Projects
+## Phase 3 - Depth
 
-Start with:
+Potential later work:
 
-1. Luthier.
-2. Portfolio rebuild.
-3. Coppermind.
-4. Sazed.
+- First detailed Work case study.
+- Richer project pages.
+- Concert archive.
+- Photography collections.
+- Selected reading notes.
+- Deeper Studio material.
 
-Each project should only become public when it has:
+Any Work case study requires public-safety and confidentiality review before publishing.
 
-- A clear purpose.
-- Current status.
-- Meaningful description.
-- A screenshot or useful visual when appropriate.
-- Repository or demo link when public.
-- Lessons or decisions worth sharing.
+## Long-Term / Only When Earned
 
-### Phase 5 - Studio
-
-Start with Music.
-
-Possible first public items:
-
-- Music landing page.
-- Current listening.
-- One concert entry.
-- Guitar journey.
-- One music reflection.
-
-Then add:
-
-- Photography.
-- Books.
-- Spaces.
-- Other personal practices.
-
-Do not expose empty Studio subsections.
-
-### Phase 6 - Writing And Substack
-
-Use the Substack strategy in section 6. Do not expose Writing until real posts or native notes are ready for public indexing.
-
-### Phase 7 - Images
-
-Add gradually:
-
-- One portrait or environmental image.
-- One concert image.
-- One project screenshot.
-- One room or meaningful-object image.
-- One reading or book image.
-
-Do not add stock imagery.
-
-### Phase 8 - Long-Term Archive
-
-Only enable when real content exists:
+Keep hidden until enough real content exists:
 
 - Library.
 - Collections.
@@ -217,36 +158,31 @@ Only enable when real content exists:
 - Ideas.
 - Uses.
 - Principles.
-- Archive.
+- Unified Archive.
 - Search.
-- Reading shelves.
-- Papers.
-- Learning paths.
 
-## 5. Next-Content Backlog
+Do not enable a section because the architecture exists. Enable it when at least one complete piece of real content makes the section useful on its own.
 
-| Item                           | Section          | Status | Priority | Required material                                     | Public-safety review | Image needed | Ready to publish |
-| ------------------------------ | ---------------- | ------ | -------- | ----------------------------------------------------- | -------------------- | ------------ | ---------------- |
-| About page                     | About            | done   | high     | Career facts, identity framing, personal throughline  | yes                  | optional     | yes              |
-| Work overview                  | Work             | done   | high     | Work themes and compact career context                | yes                  | no           | yes              |
-| Career timeline                | Work             | done   | high     | Dates and public role transitions                     | yes                  | no           | yes              |
-| Multilingual speech case study | Work             | idea   | high     | Public-safe scope, role, lessons, shareable outcome   | yes                  | optional     | no               |
-| Expressive TTS case study      | Work             | idea   | medium   | Public-safe scope, evaluation notes, lessons          | yes                  | optional     | no               |
-| Luthier project page           | Projects         | idea   | high     | Purpose, status, repository link, design decisions    | no                   | optional     | no               |
-| Portfolio project page         | Projects         | idea   | medium   | Rebuild goals, implementation notes, screenshots      | no                   | yes          | no               |
-| Coppermind project page        | Projects         | idea   | medium   | Purpose, status, current links, lessons               | no                   | optional     | no               |
-| Sazed project page             | Projects         | idea   | medium   | Purpose, status, current links, lessons               | no                   | optional     | no               |
-| Music landing page             | Studio           | idea   | medium   | Taste, current listening, organizing principle        | no                   | optional     | no               |
-| One concert entry              | Studio           | idea   | medium   | Date, venue, memory, public photo if available        | no                   | yes          | no               |
-| Guitar page                    | Studio           | idea   | low      | Journey, practice, gear if public-safe                | no                   | optional     | no               |
-| Photography page               | Studio           | idea   | low      | Small curated set and captions                        | no                   | yes          | no               |
-| First Substack essay           | Writing/Substack | idea   | high     | Essay draft, publication name, canonical URL          | yes if work-related  | optional     | no               |
-| Writing index                  | Writing          | hidden | medium   | At least one real external or native entry            | no                   | no           | no               |
-| Now page                       | About/Now        | hidden | low      | Current public update                                 | yes                  | no           | no               |
-| First portrait                 | Images           | idea   | medium   | Selected portrait or environmental image and alt text | yes                  | yes          | no               |
-| First project screenshot       | Images           | idea   | medium   | Public-safe screenshot                                | yes if work-related  | yes          | no               |
+## Next-Content Backlog
 
-## 6. Substack Strategy
+| Item                           | Section          | Status | Priority | Required material                                   | Public-safety review | Image needed | Ready to publish |
+| ------------------------------ | ---------------- | ------ | -------- | --------------------------------------------------- | -------------------- | ------------ | ---------------- |
+| Luthier project page           | Projects         | idea   | high     | Purpose, status, repository link, design decisions  | no                   | optional     | no               |
+| Music landing page             | Studio           | idea   | high     | Taste, current listening, organizing principle      | no                   | optional     | no               |
+| Reading foundation             | Studio           | idea   | high     | Current/recent reading and durable favorites        | no                   | optional     | no               |
+| First curated photographs      | Studio/Images    | idea   | high     | Selected real images, captions, alt text            | yes if identifiable  | yes          | no               |
+| First Substack essay           | Writing/Substack | idea   | high     | Essay draft, publication name, canonical URL        | yes if work-related  | optional     | no               |
+| Writing index                  | Writing          | hidden | high     | At least one real external or native entry          | no                   | no           | no               |
+| Multilingual speech case study | Work             | idea   | medium   | Public-safe scope, role, lessons, shareable outcome | yes                  | optional     | no               |
+| Expressive TTS case study      | Work             | idea   | medium   | Public-safe scope, evaluation notes, lessons        | yes                  | optional     | no               |
+| Portfolio project page         | Projects         | idea   | medium   | Rebuild goals, implementation notes, screenshots    | no                   | yes          | no               |
+| Coppermind project page        | Projects         | idea   | medium   | Purpose, status, current links, lessons             | no                   | optional     | no               |
+| Sazed project page             | Projects         | idea   | medium   | Purpose, status, current links, lessons             | no                   | optional     | no               |
+| One concert entry              | Studio           | idea   | medium   | Date, venue, memory, public photo if available      | no                   | yes          | no               |
+| Guitar page                    | Studio           | idea   | low      | Journey, practice, gear if public-safe              | no                   | optional     | no               |
+| Now page                       | About/Now        | hidden | low      | Current public update                               | yes                  | no           | no               |
+
+## Substack Strategy
 
 ### Portfolio Owns
 
@@ -255,7 +191,7 @@ Only enable when real content exists:
 - Projects.
 - Studio.
 - Curated writing index.
-- Selected essays.
+- Selected essays metadata.
 - Personal archive.
 - Stable links.
 - Short native musings or notes when appropriate.
@@ -308,11 +244,7 @@ Initial policy:
 - Portfolio contains metadata, excerpt, and link only.
 - Do not publish the full text in both places.
 
-If the portfolio later becomes canonical:
-
-- Revisit canonical URL handling.
-- Decide whether Substack carries excerpts or syndicated copies.
-- Document the migration before changing behavior.
+If the portfolio later becomes canonical, revisit canonical URL handling and document the migration before changing behavior.
 
 ### Future Domain Structure
 
@@ -327,18 +259,7 @@ For now:
 - Do not purchase Substack custom-domain support until publishing is consistent.
 - Keep hosting on GitHub Pages.
 
-### Writing Types
-
-- Essay: long-form argument, usually Substack.
-- Technical essay: deep technical piece, usually Substack.
-- Musing: short personal or technical realization, may remain native.
-- Lab note: technical experiment or research diary, may remain native.
-- Reading note: response to a paper, book, or article, may remain native.
-- Field note: short observation from work, travel, music, or practice, may remain native.
-
-Do not force every small note into the newsletter.
-
-## 7. Feature-Release Rule
+## Feature-Release Rule
 
 Before enabling any hidden section, require:
 
@@ -355,7 +276,7 @@ Before enabling any hidden section, require:
 
 Prefer keeping a section hidden over launching an empty index.
 
-## 8. Workflow For Every Future Addition
+## Workflow For Every Future Addition
 
 1. Collect facts and source material.
 2. Draft content separately.
@@ -374,15 +295,15 @@ Prefer keeping a section hidden over launching an empty index.
 
 Suggested commit-message patterns:
 
-- `Add About page`.
-- `Publish work overview`.
 - `Add Luthier project page`.
 - `Publish first music entry`.
+- `Publish first Substack essay`.
 - `Add Substack writing index`.
+- `Add first Work case study`.
 
 Avoid bundling unrelated content and design changes.
 
-## 9. Domain And Cost Strategy
+## Domain And Cost Strategy
 
 ### Current
 
@@ -391,6 +312,7 @@ Avoid bundling unrelated content and design changes.
 - No hosting cost.
 - No analytics.
 - No paid services.
+- No custom domain.
 
 ### Later
 
@@ -424,14 +346,15 @@ Possible future writing domain:
 
 Only connect it to Substack when publishing consistently.
 
-## 10. Open Decisions
+## Open Decisions
 
-- Exact About-page framing.
-- First Work case study.
+- First Luthier page framing.
+- First Studio slice.
+- First Substack publication name and URL.
 - First personal image.
+- First Work case study.
 - Whether Library should be top-level when enabled.
 - Which notes remain native versus Substack.
-- Substack publication name and URL.
 - When to buy `hdidwania.com`.
 - Whether to add privacy-friendly analytics later.
 - Whether exact location should ever be public.

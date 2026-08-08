@@ -16,7 +16,7 @@ Building systems that can produce speech with the right emotion, style, context,
 
 ### Multilingual speech
 
-Building speech systems for Indian languages and the diversity within them — languages, accents, styles, cultural context, and code-switching.
+Building speech systems for Indian languages and the diversity within them - languages, accents, styles, cultural context, and code-switching.
 
 ### Evaluation
 
@@ -55,25 +55,25 @@ A speech generation system for dubbing, including voice adaptation and duration-
 
 ### Sarvam AI
 
-**Founding Engineer** · Aug 2023 — Present
+**Founding Engineer** · Aug 2023 - Present
 
 Joined as a founding engineer and initially worked across early voice products and backend systems before moving into speech synthesis. I currently lead the TTS effort and work across research, engineering, evaluation, deployment, and product direction.
 
 ### AI4Bharat, IIT Madras
 
-**Research Associate** · Dec 2022 — Aug 2023
+**Research Associate** · Dec 2022 - Aug 2023
 
 Worked on building and shipping voice systems using AI4Bharat models, including a voicebot system for a government institution.
 
 ### Skit.ai
 
-**Solutions Engineer → Research Engineer** · Aug 2020 — Nov 2022
+**Solutions Engineer → Research Engineer** · Aug 2020 - Nov 2022
 
 Worked across customer-facing speech systems and research, which shaped how I think about connecting model development to product requirements and real-world constraints.
 
 ### Dreamscale AI
 
-**Co-founder** · Oct 2021 — Sep 2022
+**Co-founder** · Oct 2021 - Sep 2022
 
 Worked with a college friend on lip-syncing and audio-generation systems for applications such as dubbing and personalized video.
 

@@ -6,7 +6,7 @@ I am a research engineer working on speech, specifically speech synthesis. I am 
 
 Research in isolation is rarely the goal for me; eventually, the things I work on need to become useful systems. I tend to think about research in terms of the systems it becomes part of, the downstream tasks it enables, and how people will actually use it.
 
-The problems that currently excite me are around using speech to enable creative control, expressive output, and generation that understands its context, across different use cases and domains. Increasingly, I also see speech as a medium for preserving and representing culture, emotion, and identity — things that are deeply human and shouldn't be flattened or reduced in the age of AI.
+The problems that currently excite me are around using speech to enable creative control, expressive output, and generation that understands its context, across different use cases and domains. Increasingly, I also see speech as a medium for preserving and representing culture, emotion, and identity - things that are deeply human and shouldn't be flattened or reduced in the age of AI.
 
 Right now, much of my work is around building expressive, controllable, and robust speech synthesis systems for voicebots, assistants, dubbing, content creation, and other applications.
 
@@ -26,7 +26,7 @@ In late 2022, I moved to AI4Bharat at IIT Madras as a research associate. Much o
 
 Sarvam was started in 2023 by people I had worked closely with during my time at AI4Bharat. When they offered me the opportunity to join as a founding engineer, I took it.
 
-I spent my first few months at Sarvam working across the stack — prototyping voice products, building backend systems for telephony, and exploring other pieces of the early product. Eventually, I moved into speech synthesis and began leading the TTS effort. What started small has since grown into a team building and shipping successive generations of our speech models and products.
+I spent my first few months at Sarvam working across the stack - prototyping voice products, building backend systems for telephony, and exploring other pieces of the early product. Eventually, I moved into speech synthesis and began leading the TTS effort. What started small has since grown into a team building and shipping successive generations of our speech models and products.
 
 My work here has taken me across most of what goes into shipping a speech model, from research and training to deployment and product thinking. Increasingly, it has also meant thinking about how to build a team that can do all of those things well.
 
@@ -36,7 +36,7 @@ I like working end to end. I want to understand the different layers involved in
 
 I don't categorize myself too strictly as a researcher, engineer, or product person. My work often requires me to move between those roles, and I enjoy that. I like approaching problems from first principles, understanding why something works or doesn't, and following an idea far enough to see how it behaves as part of a real system.
 
-A great product is rarely the result of a single great model. It comes from getting a lot of different things right together. That intersection — between models, systems, research, engineering, and the people using what we build — is where I most enjoy working.
+A great product is rarely the result of a single great model. It comes from getting a lot of different things right together. That intersection - between models, systems, research, engineering, and the people using what we build - is where I most enjoy working.
 
 ## Beyond work
 
@@ -44,7 +44,7 @@ Outside work, music is one of the biggest parts of my life. I am a huge fan of h
 
 For a while, I thought heavy metal might just be a phase. It wasn't. Most people hear the aggression, the screams, and the distortion. I hear the beauty, emotion, expression, and intensity underneath it. I hope to become good enough at guitar to play the music I love and, eventually, create some of my own. There is a contrast I quite like in working on machines that generate speech while wanting to make music with my own hands.
 
-Bangalore also has a fantastic live music scene, so I spend a fair amount of time at concerts and gigs. If there is a heavy metal act playing somewhere in the city, there is a reasonable chance you'll find me there — probably headbanging, and occasionally in the pit.
+Bangalore also has a fantastic live music scene, so I spend a fair amount of time at concerts and gigs. If there is a heavy metal act playing somewhere in the city, there is a reasonable chance you'll find me there - probably headbanging, and occasionally in the pit.
 
 I am also an avid reader, particularly of fantasy and science fiction. I am a huge fan of Brandon Sanderson's Cosmere. There is something beautiful about fantasy's ability to imagine enormous worlds, histories, magic systems, and conflicts while still telling stories about very ordinary human emotions and choices. I enjoy the genres outside books too, through games, films, and television.
 

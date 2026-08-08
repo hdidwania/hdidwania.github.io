@@ -71,7 +71,12 @@ See `docs/CONTENT_GUIDE.md` for frontmatter and editorial policy.
 
 ## Continuing the Portfolio
 
-Use `docs/PORTFOLIO_ROADMAP.md` as the source of truth for future content and feature work.
+Start with:
+
+- `docs/CURRENT_STATE.md` for the current public surface, frozen content, hidden architecture, design state, and deployment state.
+- `docs/PORTFOLIO_ROADMAP.md` for future content and feature work.
+- `docs/PHASE_1_COMPLETE.md` for the Phase 1 historical checkpoint.
+- `docs/luthier-future-notes.md` for reusable Luthier feedback from this implementation.
 
 ## Drafts and Visibility
 

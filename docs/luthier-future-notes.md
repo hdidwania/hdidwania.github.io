@@ -2,7 +2,7 @@
 
 This portfolio is the first real consuming implementation of Luthier. Use this file to record pain points and possible upstream improvements without immediately changing Luthier itself.
 
-## Notes From Portfolio Implementation
+## Implementation Notes
 
 - Astro/static consumption needs a first-class note in Luthier docs. Current docs are clear for yalc and React consumers, but a vanilla Astro site benefits from a smaller recipe: tokens plus themes only, no React.
 - Portfolio case-study pages want a reusable editorial header pattern with confidentiality notes, role, organization, timeline, and related work.
@@ -12,60 +12,246 @@ This portfolio is the first real consuming implementation of Luthier. Use this f
 - Framework-neutral theme persistence is currently app-local. Luthier exports dark/light tokens, but an Astro/static recipe for no-flash system/light/dark mode would help future consumers.
 - Editorial archive primitives are emerging locally: compact index rows, collection previews, library resource rows, and timeline events.
 
-## Restraint Pass Notes
+## Reusable Learnings
 
-### Display Typography Upper Bounds
+### Display Typography
 
-- Observation: The portfolio initially used display type and hero rhythm that felt closer to a product launch than a personal archive.
-- Current guidance: Luthier documents compact, deliberate typography and provides useful token ranges.
-- Why insufficient: It does not explicitly state when display type should stop scaling for personal, editorial, or archive contexts.
-- Proposed clarification: Add context bands for display scale: personal archive, editorial article, product landing, and tool/dashboard. For personal archive pages, recommend homepage names around 72-88px, page titles around 48-64px, article titles around 42-56px, and section titles around 30-42px.
-- Applicability: Personal websites, portfolios, writing archives, research logs, and any site where the author is the product only in a secondary sense.
+#### Observation
 
-### Rows Before Cards
+The portfolio initially used display type and hero rhythm that felt closer to a product launch than a personal archive.
 
-- Observation: Equal-card grids made Work, Writing, Projects, and Studio feel like a SaaS brochure even when the content was chronological or archival.
-- Current guidance: Luthier warns against generic oversized cards and decorative surfaces.
-- Why insufficient: It does not name ruled rows as the default primitive for dense personal archives.
-- Proposed clarification: Add an archive/list pattern where rows, rules, metadata columns, and plain links are the first choice; cards are reserved for genuinely comparable objects, media, or repeated tools.
-- Applicability: Index pages, writing archives, work lists, timelines, source libraries, project shelves, and search results.
+#### Current Luthier Behaviour/Guidance
 
-### Grid Intensity
+Luthier provides compact, deliberate typography tokens and encourages strong hierarchy.
 
-- Observation: A persistent background grid made prose and quiet pages feel over-designed.
-- Current guidance: Luthier treats texture as optional and asks it to stay low-intensity.
-- Why insufficient: Consumers still need a vocabulary for when to use no grid, a subtle contextual grid, or a technical workshop grid.
-- Proposed clarification: Define grid intensity modes: none for prose and personal pages, subtle for landing/index context, technical for development/design-review or diagrammatic spaces. Include recommended opacity, spacing, and dark-mode behavior.
-- Applicability: Static sites, docs, design review routes, labs, dashboards, and technical notebooks.
+#### Issue
 
-### Personal Archive Density
+Without explicit upper bounds by context, large display typography can make editorial and personal sites feel like product launch pages. Internal page titles in particular should not inherit homepage or marketing hero scale by default.
 
-- Observation: The site needed narrower measures, smaller gaps, and faster entry into content than a typical marketing page.
-- Current guidance: Luthier spacing tokens are compact, but page composition examples can still be interpreted generously.
-- Why insufficient: There is no recipe for personal archive density across desktop and mobile.
-- Proposed clarification: Add layout width guidance: reading 680-760px, standard 900-1080px, wide 1120-1200px, with vertical spacing that favors continuity over ceremony.
-- Applicability: Essays, case notes, homepages, archive indexes, about pages, and long-lived personal software.
+#### Proposed Clarification
 
-### Navigation and Footer Restraint
+Add explicit display tiers and context guidance. Use giant display type only for rare moments. For personal and editorial contexts, recommend modest internal page titles, restrained homepage names, and smaller section headings that keep attention on the content.
 
-- Observation: Full sitemap navigation and a multi-column footer over-exposed future sections before they had enough content.
-- Current guidance: Luthier information architecture guidance supports progressive disclosure.
-- Why insufficient: It does not give concrete public-site rules for what belongs in primary nav versus contextual links.
-- Proposed clarification: Document a launch-scope navigation rule: expose only destinations with real content or clear utility in the primary nav; keep future shelves available through contextual links, archive, search, or a compact footer.
-- Applicability: Personal portfolios, small studios, independent projects, and early-stage archives.
+#### Applicable Contexts
 
-### Roughness Through Content, Not Decoration
+Personal websites, portfolios, writing archives, research logs, editorial pages, and public archives.
 
-- Observation: The desired rough, personal feel came from authored metadata, quiet omissions, and real constraints rather than torn-paper effects, heavy texture, or exaggerated handcrafted visuals.
-- Current guidance: Luthier references craft and texture, but the boundary between tactile and decorative can be fuzzy.
-- Why insufficient: Without examples, consumers can add visual roughness where content roughness would be better.
-- Proposed clarification: Recommend using dated notes, compact status labels, sparse shelves, honest in-progress copy, and plain material contrast before decorative texture.
-- Applicability: Personal sites, studio logs, field notes, writing indexes, project shelves, and craft-oriented software.
+### Density
 
-### One-Page Personal Launch Mode
+#### Observation
 
-- Observation: The urgent launch needed a homepage-only public surface while preserving the larger archive architecture in source.
-- Current guidance: Luthier supports restrained navigation and compact page composition, but does not describe a single-page personal launch state.
-- Why insufficient: Consumers may expose too many empty shelves because the long-term information architecture exists before the public content is ready.
-- Proposed clarification: Add a "minimal personal launch" recipe with no internal nav, no cards, no grids by default, compact external links, and a small footer. Recommend hiding search, RSS, sitemap entries, and archive links until content is ready.
-- Applicability: Personal sites, portfolios under reconstruction, early public archives, and first consuming implementations of a design language.
+The portfolio worked best with narrower measures, smaller gaps, and faster entry into content than a typical product or marketing page.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier spacing tokens are compact, but composition examples can still be interpreted as generous product-page spacing.
+
+#### Issue
+
+Different surfaces need different density intents. The portfolio needed something closer to document/editorial than product.
+
+#### Proposed Clarification
+
+Introduce semantic density modes such as product, editorial, document, and compact/index. Add layout width guidance for reading pages, standard archive pages, and wider overview pages.
+
+#### Applicable Contexts
+
+Essays, case notes, homepages, archive indexes, About pages, and long-lived personal software.
+
+### Cards
+
+#### Observation
+
+Equal-card grids made Work, Writing, Projects, and Studio feel like a SaaS brochure when the content was chronological, editorial, or archival.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier warns against generic oversized cards and decorative surfaces.
+
+#### Issue
+
+Cards can still feel like the default content container unless the guidance names better defaults for editorial material.
+
+#### Proposed Clarification
+
+Clarify that cards are not default content containers. Prefer rows, rules, prose, metadata, plain links, and typographic hierarchy for editorial content. Use cards when containment has semantic purpose, such as comparable objects, media-led entries, tools, or repeated modules.
+
+#### Applicable Contexts
+
+Index pages, writing archives, work lists, timelines, source libraries, project shelves, and search results.
+
+### Grids
+
+#### Observation
+
+A persistent background grid made prose and quiet pages feel over-designed, while a contextual grid remained useful on home, index, and design-review surfaces.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier treats texture as optional and asks it to stay low-intensity.
+
+#### Issue
+
+The drafting grid is visually distinctive, but consumers need vocabulary for where it belongs and when it should disappear.
+
+#### Proposed Clarification
+
+Define grid variants such as none, subtle, and technical/strong. Recommend no visible grid for long-form prose, subtle grid for some landing/index contexts, and technical grid for development review, diagrams, or workshop-like surfaces.
+
+#### Applicable Contexts
+
+Static sites, docs, design-review routes, labs, dashboards, technical notebooks, and editorial archives.
+
+### Navigation
+
+#### Observation
+
+Full sitemap navigation over-exposed future sections before they had enough content. The public launch improved when navigation became text-first, compact, and limited to Work and About.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier information architecture guidance supports progressive disclosure.
+
+#### Issue
+
+Personal and editorial sites need concrete rules for what belongs in primary navigation versus contextual links.
+
+#### Proposed Clarification
+
+Document a launch-scope navigation rule: expose only destinations with real content or clear utility in the primary nav. Prefer text-first navigation, understated current-page states, compact headers, and restrained theme controls.
+
+#### Applicable Contexts
+
+Personal portfolios, small studios, independent projects, early-stage archives, and editorial sites.
+
+### Footer
+
+#### Observation
+
+A multi-column footer made the site feel like a product sitemap and exposed architecture that was not ready.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier supports restrained page composition, but footer examples may still lean toward product-site navigation.
+
+#### Issue
+
+Personal sites often need a footer pattern that confirms craft and ownership without becoming a secondary sitemap.
+
+#### Proposed Clarification
+
+Add a minimal footer pattern distinct from product-site sitemap footers. It should support one sentence, a few contextual links, or a timestamp without implying that every future section is public.
+
+#### Applicable Contexts
+
+Personal sites, editorial archives, single-author project pages, and minimal launch surfaces.
+
+### Roughness / Personality
+
+#### Observation
+
+The desired rough, personal feel came from authored metadata, quiet omissions, direct content, simple links, evolving entries, visible timestamps, and real imagery.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier references craft and texture, but the boundary between tactile material character and decorative roughness can be fuzzy.
+
+#### Issue
+
+Consumers may add fake distressed styling where content-led personality would be better.
+
+#### Proposed Clarification
+
+Distinguish intentional imperfection and hand-maintained character from fake distressed styling. Encourage real content, asymmetry, plain links, dated notes, sparse shelves, and real images. Discourage grunge effects, handwriting fonts, fake paper tears, and decorative noise.
+
+#### Applicable Contexts
+
+Personal sites, studio logs, field notes, writing indexes, project shelves, and craft-oriented software.
+
+### Light And Dark Themes
+
+#### Observation
+
+The portfolio works because light and dark themes feel like material siblings rather than simple inversions.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier exports light and dark tokens and supports semantic theme roles.
+
+#### Issue
+
+Consumers still need examples that preserve related material character across themes instead of swapping colors mechanically.
+
+#### Proposed Clarification
+
+Document paired material directions. For this portfolio, light is paper, ink, and bronze; dark is charcoal, brass, and studio. Theme guidance should describe equivalent atmosphere, not only equivalent contrast.
+
+#### Applicable Contexts
+
+Personal sites, editorial pages, long-form reading surfaces, and static sites with strong author identity.
+
+### Page Vs Canvas
+
+#### Observation
+
+The portfolio frequently benefits from a narrower page/document primitive rather than an application or marketing canvas.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier includes layout tokens and broad composition guidance.
+
+#### Issue
+
+Without named primitives, consumers can overuse wide canvases and product-like sections for reading-first content.
+
+#### Proposed Clarification
+
+Add guidance distinguishing application canvas, marketing canvas, reading page, and document page. Personal archives should default to page/document primitives unless a specific section needs a wider canvas.
+
+#### Applicable Contexts
+
+About pages, Work overviews, essays, documentation, archives, and case studies.
+
+### Content-First Principle
+
+#### Observation
+
+The site improved whenever design receded and the real copy carried the identity.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier emphasizes craft, material, and restrained composition.
+
+#### Issue
+
+Strong design-language features can still become the dominant identity, especially in a first consumer implementation trying to prove the system.
+
+#### Proposed Clarification
+
+Strengthen this rule: Luthier should disappear enough that the content remains the dominant identity.
+
+#### Applicable Contexts
+
+Personal portfolios, editorial archives, content-heavy sites, public notebooks, and early Luthier consumers.
+
+### Minimal Personal Launch Mode
+
+#### Observation
+
+The launch needed a small public surface while preserving the larger archive architecture in source. After Phase 1, the public surface is `/`, `/about/`, and `/work/`.
+
+#### Current Luthier Behaviour/Guidance
+
+Luthier supports restrained navigation and compact page composition, but does not describe a minimal personal launch state.
+
+#### Issue
+
+Consumers may expose too many empty shelves because the long-term information architecture exists before the public content is ready.
+
+#### Proposed Clarification
+
+Add a minimal personal launch recipe: expose only complete pages, keep future sections hidden from navigation/sitemap/RSS/search/archive, use compact external links, keep the footer minimal, and avoid cards or visible grids by default.
+
+#### Applicable Contexts
+
+Personal sites, portfolios under reconstruction, early public archives, and first consuming implementations of a design language.
