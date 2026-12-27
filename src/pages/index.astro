@@ -1,4 +1,5 @@
 ---
+import FeaturedRetrospective from "@/components/FeaturedRetrospective.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 
@@ -22,6 +23,16 @@ const outsideWork =
       <p>{currentWork}</p>
       <p>{outsideWork}</p>
     </div>
+    {
+      ["candidate", "release"].includes(process.env.CONCERT_BUILD || "") && (
+        <FeaturedRetrospective
+          title="Concert Wrapped 2026"
+          href="/wrapped/concert-2026/"
+          image="/_cw/scene-arena.webp"
+          description="From Bengaluru clubs to a Yokohama arena, my year in live music through photographs, songs and numbers."
+        />
+      )
+    }
     <nav class="external-links" aria-label="External links">
       <a href={`mailto:${siteConfig.email}`}>Email</a>
       <a href={siteConfig.githubUrl}>GitHub</a>

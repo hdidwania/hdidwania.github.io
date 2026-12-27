@@ -21,3 +21,7 @@ yalc.lock
 screenshots/
 playwright-report/
 test-results/
+
+# Local review bundles and opted-in release media stay outside source control.
+concert-*.bundle
+concert-release/

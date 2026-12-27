@@ -53,7 +53,13 @@ jobs:
         run: pnpm install --frozen-lockfile
         working-directory: portfolio
       - name: Build
-        run: pnpm build
+        env:
+          CONCERT_BUILD: ${{ vars.CONCERT_BUILD || 'off' }}
+          CONCERT_PACK: concert-release
+          CONCERT_APPROVED_SHA256: ${{ vars.CONCERT_APPROVED_SHA256 }}
+        run: |
+          case "$CONCERT_BUILD" in off|release) ;; *) exit 1 ;; esac
+          pnpm build
         working-directory: portfolio
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  image: string;
+  description: string;
+}
+const { title, href, image, description } = Astro.props;
+---
+<a href={href}>
+  <img src={image} alt="" width="1200" height="900" decoding="async" />
+  <div>
+    <span class="eyebrow">Interactive audiovisual experience</span>
+    <h2>{title}</h2>
+    <p>{description}</p>
+    <span class="invite">Explore the retrospective <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+<style>
+  a {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    align-items: center;
+    gap: var(--lt-space-4);
+    border-block-start: var(--site-hairline);
+    margin-block-start: var(--lt-space-3);
+    padding-block-start: var(--lt-space-4);
+    color: var(--lt-color-text);
+    text-decoration: none;
+  }
+  img { display: block; width: 100%; height: auto; }
+  h2 { font: 500 clamp(1.55rem, 4vw, 2rem)/1.12 var(--lt-font-serif); margin: .4rem 0; }
+  p { color: var(--lt-color-text-muted); margin: 0 0 .65rem; line-height: 1.5; }
+  .invite { color: var(--lt-color-brass); }
+  a:is(:hover, :focus-visible) .invite { text-decoration: underline; text-underline-offset: .2em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  @media (max-width: 560px) {
+    a { grid-template-columns: minmax(0, 1fr); gap: var(--lt-space-3); }
+    img { aspect-ratio: 2 / 1; object-fit: cover; }
+  }
+</style>

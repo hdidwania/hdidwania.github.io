@@ -11,7 +11,9 @@
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "lint": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "test": "pnpm build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "concert:build": "node scripts/concert-build.mjs",
+    "concert:review": "CONCERT_BUILD=candidate ASTRO_TELEMETRY_DISABLED=1 astro preview --host 127.0.0.1 --port 4326"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
