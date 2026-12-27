@@ -1,7 +1,11 @@
+import { mode, concertPaths } from "./concert-release.mjs";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const root = new URL("../dist", import.meta.url).pathname;
+const root = new URL(
+  mode === "candidate" ? "../.astro/concert-site" : "../dist",
+  import.meta.url,
+).pathname;
 const forbidden = [
   "draft-only",
   "[Review before publishing]",
@@ -138,9 +142,9 @@ if (
   !sitemap.includes("<loc>https://hdidwania.github.io/</loc>") ||
   !sitemap.includes("<loc>https://hdidwania.github.io/about/</loc>") ||
   !sitemap.includes("<loc>https://hdidwania.github.io/work/</loc>") ||
-  count(sitemap, "<url>") !== 3
+  count(sitemap, "<url>") !== (mode === "off" ? 3 : 6)
 ) {
-  throw new Error("Sitemap must contain only the homepage, Work, and About");
+  throw new Error("Sitemap differs from the launch allowlist");
 }
 
 const rss = readDist("rss.xml");
@@ -182,5 +186,33 @@ for (const text of [
 ]) {
   if (!work.includes(text)) {
     throw new Error(`Work is missing frozen content: ${text}`);
+  }
+}
+
+if (mode === "off") {
+  if (
+    existsSync(join(root, "_cw")) ||
+    existsSync(join(root, "wrapped/concert-2026")) ||
+    home.includes("wrapped/concert-2026")
+  )
+    throw Error("Concert leak");
+} else {
+  if (!home.includes('href="/wrapped/concert-2026/"'))
+    throw Error("Missing concert link");
+  for (const path of concertPaths) {
+    const html = readDist(path.slice(1) + "index.html"),
+      url = "https://hdidwania.github.io" + path;
+    const card =
+      path.split("/").at(-2).replace("concert-2026", "main") + ".jpg";
+    if (
+      !sitemap.includes("<loc>" + url + "</loc>") ||
+      !html.includes('rel="canonical" href="' + url + '"') ||
+      !html.includes('property="og:url" content="' + url + '"') ||
+      html.includes("noindex") ||
+      !html.includes('name="twitter:card" content="summary_large_image"') ||
+      count(html, "/_cw/" + card) !== 2 ||
+      !existsSync(join(root, "_cw", card))
+    )
+      throw Error("Invalid discovery metadata for " + path);
   }
 }

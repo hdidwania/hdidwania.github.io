@@ -1,0 +1,100 @@
+---
+import "./style.css";
+const page =
+  Astro.url.pathname.split("/").filter(Boolean).pop() || "concert-2026";
+const kind = page === "lineup" || page === "gallery" ? page : "main";
+const canonical = new URL(
+  "/wrapped/concert-2026/" + (kind === "main" ? "" : kind + "/"),
+  Astro.site,
+);
+const image = new URL("/_cw/" + kind + ".jpg", Astro.site);
+const [title, description, alt] = {
+  main: [
+    "Concert Wrapped 2026 · Himansu Didwania",
+    "18 concert dates, 34 artists and one year of live music across India and Japan. A five-minute interactive retrospective.",
+    "Concert Wrapped 2026 above a concert crowd",
+  ],
+  lineup: [
+    "The 2026 Lineup · Concert Wrapped · Himansu Didwania",
+    "Explore all 34 artists from my year in live music, with show dates, venues and setlists.",
+    "The 2026 festival poster, headlined by Iron Maiden and Guns N’ Roses",
+  ],
+  gallery: [
+    "Through my lens · Concert Wrapped 2026 · Himansu Didwania",
+    "202 concert photographs from India and Japan by Himansu Didwania. Browse the exhibition or explore one concert at a time.",
+    "Through my lens, concert photography by Himansu Didwania",
+  ],
+}[kind];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    {import.meta.env.DEV && <meta name="robots" content="noindex,nofollow" />}
+    <title>{title}</title><meta name="description" content={description} /><link
+      rel="canonical"
+      href={canonical}
+    />
+    <meta property="og:type" content="website" /><meta
+      property="og:title"
+      content={title}
+    /><meta property="og:url" content={canonical} /><meta
+      property="og:description"
+      content={description}
+    /><meta property="og:image" content={image} /><meta
+      property="og:image:width"
+      content="1200"
+    /><meta property="og:image:height" content="630" /><meta
+      property="og:image:alt"
+      content={alt}
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta
+      name="twitter:title"
+      content={title}
+    /><meta name="twitter:description" content={description} /><meta
+      name="twitter:image"
+      content={image}
+    /><meta name="twitter:image:alt" content={alt} />
+    {
+      kind !== "gallery" && (
+        <link
+          rel="preload"
+          as="image"
+          href={
+            kind === "main" ? "/_cw/scene-arena.webp" : "/_cw/scene-etch.webp"
+          }
+        />
+      )
+    }
+    <style is:inline>
+@font-face {
+  font-family: Ritual;
+  src: url("/_cw/gothic.ttf");
+  font-display: swap;
+}
+    </style>
+  </head>
+  <body data-page={page}>
+    <header>
+      <a href="/wrapped/concert-2026/">LIVE / 26</a><a
+        href="/wrapped/concert-2026/lineup/">Lineup</a
+      ><a href="/wrapped/concert-2026/gallery/">Gallery</a>
+    </header>
+    <main>
+      <h1 class="sr">{title}</h1><p class="sr">{description}</p><noscript
+        >Enable JavaScript for the interactive experience.</noscript>
+    </main>
+    <dialog aria-label="Details">
+      <form method="dialog"><button>Close ×</button></form><article></article>
+    </dialog>
+    {kind !== "gallery" && <script src="/_cw/paint.js" is:inline />}
+    {kind === "main" && <script src="/_cw/engine.js" is:inline />}
+    <script>
+      import "./story.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+import Page from "../../../concert/Page.astro";
+export function getStaticPaths() {
+  const on = import.meta.env.DEV
+    ? process.env.CONCERT_REVIEW === "1"
+    : ["candidate", "release"].includes(process.env.CONCERT_BUILD || "");
+  return on
+    ? [undefined, "lineup", "gallery"].map((destination) => ({
+        params: { destination },
+      }))
+    : [];
+}
+---
+
+<Page />
